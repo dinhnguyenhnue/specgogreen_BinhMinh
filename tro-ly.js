@@ -1,6 +1,6 @@
 (() => {
   const address = 'Số 36, ngõ 33, đường Nguyễn Thái Học, phường Thành Vinh, tỉnh Nghệ An';
-  const maps = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(address + ', Việt Nam');
+  const maps = 'https://www.google.com/maps/place/B%C3%ACnh+Minh+SpecGoGreen/@18.6771626,105.6666996,19z/data=!4m6!3m5!1s0x3139cf004c2e3793:0xa4ed44bdb21aa232!8m2!3d18.6771626!4d105.6666996';
   const zalo = 'https://zalo.me/0913275122';
   const phone = 'tel:0913275122';
   const quoteButton = document.querySelector('#consult');
