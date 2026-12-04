@@ -1,5 +1,5 @@
 html, body { background: #f7f6f0; }
-body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
+body { color: #20332a; font-family: "Nunito Sans", system-ui, sans-serif; }
 [hidden] { display: none !important; }
 .studio-width { width: min(1320px, 92%); margin: 0 auto; }
 .studio-header { border-bottom: 1px solid #cdd2c6; }
@@ -16,8 +16,8 @@ body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
 .studio-nav nav a[aria-current] { color: #213a28; font-weight: 700; box-shadow: inset 0 -2px #315940; }
 .studio-phone { border: 1px solid #9fa99d; border-radius: 99px; padding: 10px 19px; font-size: 14px; font-weight: 600; }
 .studio-intro { margin: 38px 0 28px; }
-.studio-intro h1 { font: 500 clamp(44px,5.4vw,84px)/1.14 Georgia, serif; letter-spacing: -.056em; }
-.studio-intro em { color: #577050; font-weight: 400; }
+.studio-intro h1 { font: 800 clamp(30px,4vw,54px)/1.15 Montserrat, sans-serif; letter-spacing: -.025em; }
+.studio-intro em { color: #577050; font-style: normal; }
 .studio-intro p { margin-top: 8px; color: #526052; }
 .studio-layout { display: grid; grid-template-columns: minmax(0,1.35fr) minmax(0,1fr); gap: clamp(26px,4vw,68px); align-items: start; padding-bottom: 48px; }
 .sample { --shade: #5a7d58; border-radius: 5px; overflow: hidden; background: #edece4; }
@@ -26,7 +26,7 @@ body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
 .sample-light { position: absolute; inset: -30% -15% 0 57%; transform: skewY(-28deg); filter: blur(6px); opacity: .5; background: repeating-linear-gradient(90deg, transparent 0 4%, #fffae85c 4% 29%), linear-gradient(0deg,transparent 39%,#15251855 40% 42%,transparent 43%); }
 .sample-title { position: absolute; top: 7%; left: 6%; right: 6%; z-index: 1; color: #fff; mix-blend-mode: normal; }
 .sample-title small { display: inline-block; color: #fff; background: #263a2e; border-radius: 2px; padding: 4px 9px; font-size: 10px; font-weight: 600; text-transform: uppercase; letter-spacing: .12em; }
-.sample-title strong { display: block; font: italic 500 clamp(35px,4.1vw,66px)/1.1 Georgia,serif; letter-spacing: -.05em; margin-top: 12px; color: var(--sample-ink,#fff); }
+.sample-title strong { display: block; font: 800 clamp(24px,2.8vw,42px)/1.15 Montserrat, sans-serif; letter-spacing: -.02em; margin-top: 12px; color: var(--sample-ink,#fff); }
 .sample-title strong { max-width: 46%; text-wrap: balance; }
 .sample-plinth { position: absolute; right: -3%; bottom: -5%; width: 76%; height: 25%; background: linear-gradient(98deg,#d7d3bc,#eeebd8 85%); transform: skewY(-5deg); box-shadow: -12px 12px 26px #1b241d40; }
 .sample-plinth::before { content: ""; position: absolute; left: 0; right: 0; bottom: 100%; height: 30%; background: #f3efdf; transform-origin: bottom; transform: skewX(-56deg); }
@@ -35,13 +35,13 @@ body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
 .sample figcaption strong { font-size: 16px; }
 .sample figcaption span { font-size: 13px; white-space: nowrap; }
 .control-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.control-heading h2 { font: 500 30px/1.25 Georgia, serif; letter-spacing: -.035em; }
+.control-heading h2 { font: 700 24px/1.25 Montserrat, sans-serif; letter-spacing: -.02em; }
 .control-heading a, .spec-link { font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .control-heading span, .color-note, .product-detail, .fixed-note { color: #546153; }
 .control-heading span { font-size: 13px; }
 .product-fields { display: grid; grid-template-columns: minmax(106px,.72fr) minmax(0,1.5fr); gap: 12px; margin: 16px 0; }
 .product-fields label { font-size: 13px; font-weight: 650; }
-.product-fields select { display: block; margin-top: 4px; width: 100%; min-height: 44px; padding: 8px 6px; font: 500 15px "Segoe UI", sans-serif; color: #20332a; border: 1px solid #a9b2a5; border-radius: 4px; background: #fcfcf7; }
+.product-fields select { display: block; margin-top: 4px; width: 100%; min-height: 44px; padding: 8px 6px; font: 600 15px "Nunito Sans", sans-serif; color: #20332a; border: 1px solid #a9b2a5; border-radius: 4px; background: #fcfcf7; }
 .product-summary { font-size: 16px; font-weight: 650; }
 .product-detail { margin: 5px 0; font-size: 14px; line-height: 1.6; }
 .spec-link { display: inline-block; padding: 5px 0; }
@@ -73,11 +73,11 @@ body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
   .studio-intro p { font-size: 14px; }
   .studio-layout { grid-template-columns: 1fr; gap: 24px; padding-bottom: 30px; }
   .sample-wall { aspect-ratio: 1.75; }
-  .sample-title strong { font-size: clamp(28px,6vw,42px); max-width: 49%; }
+  .sample-title strong { font-size: clamp(20px,5.4vw,30px); max-width: 52%; }
   .sample figcaption { padding: 10px 14px; }
   .sample figcaption strong { font-size: 14px; }
   #can { height: 75%; right: 6%; bottom: 11%; }
-  .control-heading h2 { font-size: 26px; }
+  .control-heading h2 { font-size: 22px; }
   .palette { grid-template-columns: repeat(5,1fr); }
   .product-fields { grid-template-columns: 1fr; }
   .preview-link { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
