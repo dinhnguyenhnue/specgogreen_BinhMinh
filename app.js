@@ -91,7 +91,7 @@ function catalogItems(cat) {
 
 function buildFilters() {
   filterBar.replaceChildren();
-  const labels = { featured: 'Chủ lực', all: 'Tất cả', recent: 'Hãng đăng gần đây', ...CAT_LABEL };
+  const labels = { featured: 'Chủ lực', all: 'Tất cả', recent: 'Mới trên spec.vn', ...CAT_LABEL };
   for (const [cat, label] of Object.entries(labels)) {
     const count = catalogItems(cat).length;
     if (!count) continue;
@@ -149,8 +149,13 @@ const calcLabel = document.getElementById('calcLineLabel');
 const calcSummary = document.getElementById('calcSummary');
 
 function updateEstimate() {
-  const m2 = Math.max(1, Number(areaInput.value) || 0);
+  const m2 = Number(areaInput.value);
   const zone = zoneSelect.value;
+  if (!(m2 > 0)) {
+    calcLabel.textContent = 'Chưa có diện tích:';
+    calcSummary.textContent = 'Nhập diện tích tường (m²) để tính';
+    return;
+  }
   if (zone === 'waterproof') {
     const kg = Math.ceil(m2 / 4.5);
     calcLabel.textContent = 'Định mức chống thấm tham khảo (2 lớp):';
@@ -164,6 +169,26 @@ function updateEstimate() {
   }
 }
 
+// Copy the estimate so the customer can paste it into Zalo (zalo.me links cannot prefill text).
+document.getElementById('calcZalo').addEventListener('click', () => {
+  const status = document.getElementById('calcStatus');
+  const m2 = Number(areaInput.value);
+  if (!(m2 > 0) || !navigator.clipboard) return;
+  const zone = zoneSelect.options[zoneSelect.selectedIndex].text;
+  const msg = `Chào Bình Minh, tôi cần báo giá ${zone} cho khoảng ${m2} m² tường. Dự toán trên web: ${calcSummary.textContent}.`;
+  navigator.clipboard.writeText(msg).then(
+    () => { status.textContent = 'Đã sao chép lời nhắn kèm dự toán, dán vào Zalo để gửi.'; },
+    () => {}
+  );
+});
+
 areaInput.addEventListener('input', updateEstimate);
 zoneSelect.addEventListener('change', updateEstimate);
 updateEstimate();
+
+// Hero video (~8 MB): skip on small screens, data saver and reduced motion; the poster stays.
+const heroSource = document.querySelector('.hero-video source[data-src]');
+if (heroSource && innerWidth > 680 && !navigator.connection?.saveData && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  heroSource.src = heroSource.dataset.src;
+  heroSource.parentElement.load();
+}
