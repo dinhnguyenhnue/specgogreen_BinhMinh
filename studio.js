@@ -6,12 +6,13 @@ const colors = [
   { id: 'ochre', name: 'Vàng mật ong', swatch: '#D6AA61' },
   { id: 'slate', name: 'Ghi đá', swatch: '#787E80' }
 ];
+const allColors = [...colors, ...SPEC_COLORS];
 const byId = id => document.getElementById(id);
 const categorySelect = byId('category');
 const productSelect = byId('product');
 const initial = new URLSearchParams(location.hash.startsWith('#son=') ? location.hash.slice(1) : location.search);
 let product = PRODUCTS.find(p => productId(p) === initial.get('son')) || PRODUCTS.find(p => p.img === SWATCHES[0].can);
-let color = colors.find(c => c.id === initial.get('mau')) || colors[0];
+let color = allColors.find(c => c.id === initial.get('mau')) || colors[0];
 
 function shortName(p) {
   if (p.family !== 'SPEC GO GREEN') return p.title;
@@ -40,7 +41,8 @@ function renderSelection() {
   const paint = offersColor(product);
   const shade = paint ? color.swatch : '#C6C1B2';
   byId('sample').style.setProperty('--shade', shade);
-  const darkWall = paint && ['green', 'emerald'].includes(color.id);
+  const [r, g, b] = shade.match(/\w\w/g).map(h => parseInt(h, 16));
+  const darkWall = 0.299 * r + 0.587 * g + 0.114 * b < 140;
   byId('sample').style.setProperty('--sample-ink', darkWall ? '#fff' : '#15291b');
   byId('sampleLabel').textContent = paint ? 'Mẫu màu tham khảo' : product.family;
   byId('sampleName').textContent = paint ? color.name : CAT_LABEL[product.cat];
@@ -57,7 +59,7 @@ function renderSelection() {
   byId('chosenColor').textContent = color.name;
   document.title = shortName(product) + (paint ? ' · ' + color.name : '') + ' | Sơn SPEC Bình Minh';
   byId('consult').dataset.selection = product.title + (paint ? ', gam ' + color.name + ' (màu tham khảo)' : '');
-  for (const button of byId('palette').children) {
+  for (const button of document.querySelectorAll('.palette button')) {
     button.setAttribute('aria-pressed', String(button.dataset.id === color.id));
   }
 }
@@ -70,7 +72,7 @@ function updateSelection() {
   history.replaceState(null, '', target);
 }
 
-for (const c of colors) {
+for (const c of allColors) {
   const button = document.createElement('button');
   button.type = 'button';
   button.dataset.id = c.id;
@@ -81,9 +83,9 @@ for (const c of colors) {
     color = c;
     updateSelection();
   });
-  byId('palette').appendChild(button);
+  byId(colors.includes(c) ? 'palette' : 'paletteSpec').appendChild(button);
 }
-byId('colorCount').textContent = colors.length + ' gam màu';
+byId('colorCount').textContent = allColors.length + ' màu';
 byId('viewSample').addEventListener('click', () => {
   byId('sample').focus({ preventScroll: true });
   byId('sample').scrollIntoView({ block: 'center' });
