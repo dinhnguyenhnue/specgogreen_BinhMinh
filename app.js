@@ -195,10 +195,15 @@ if (heroSource && innerWidth > 680 && !navigator.connection?.saveData && !matchM
 
 // Hero card: one signature product per SPEC family, rotating.
 const HERO_PICKS = [
-  'spec-go-green-counter-uv-for-exterior', 'spec-ceo-completely-exterior', 'spec-walli-xtra-glow-for-interior',
-  'spec-hello-antihot-hot', 'spec-eko-ngoai-that-thach-thuc-thoi-tiet', 'spec-taket-super-wall-for-exterior',
-  'suporseal-roofing-rf02', 'spec-roofing-sr07'
-].map(id => PRODUCTS.find(p => productId(p) === id)).filter(Boolean);
+  ['spec-go-green-counter-uv-for-exterior', 'Sơn ngoại thất siêu hạng chống phai màu'],
+  ['spec-ceo-completely-exterior', 'Sơn ngoại thất hoàn hảo'],
+  ['spec-walli-xtra-glow-for-interior', 'Sơn nội thất bóng cao cấp'],
+  ['spec-hello-antihot-hot', 'Sơn ngoại thất chống nắng'],
+  ['spec-eko-ngoai-that-thach-thuc-thoi-tiet', 'Sơn ngoại thất thách thức thời tiết'],
+  ['spec-taket-super-wall-for-exterior', 'Sơn ngoại thất mờ sang trọng'],
+  ['suporseal-roofing-rf02', 'Sơn chống thấm sân thượng'],
+  ['spec-roofing-sr07', 'Sơn chống thấm sân thượng']
+].map(([id, vi]) => ({ ...PRODUCTS.find(p => productId(p) === id), vi })).filter(p => p.title);
 const heroImg = document.getElementById('heroCanImg');
 const heroDots = document.getElementById('heroDots');
 let heroIndex = 0;
@@ -210,14 +215,14 @@ function showHeroPick(i) {
   heroImg.classList.add('is-swapping');
   setTimeout(() => {
     heroImg.src = p.img;
-    heroImg.alt = 'Sơn ' + p.title;
+    heroImg.alt = p.vi + ' — ' + p.title;
     heroImg.classList.remove('is-swapping');
   }, 220);
   document.getElementById('heroFamily').textContent = 'Dòng ' + familyLabel(p.family);
   const title = document.getElementById('heroTitle');
-  title.textContent = p.title;
+  title.textContent = p.vi;
   title.href = selectionLink(p);
-  document.getElementById('heroSub').textContent = p.sub;
+  document.getElementById('heroSub').textContent = p.title;
   [...heroDots.children].forEach((d, j) => d.setAttribute('aria-pressed', String(j === heroIndex)));
 }
 

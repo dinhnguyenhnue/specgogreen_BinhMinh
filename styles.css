@@ -842,9 +842,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-can-img.is-swapping { opacity: 0; }
 .hero-pick { display: flex; flex-direction: column; gap: 4px; min-height: 92px; margin-top: 6px; }
 .hero-pick-family { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); }
-.hero-pick-title { font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--white); }
+.hero-pick-title { font-size: 19px; font-weight: 800; line-height: 1.25; color: var(--white); }
 .hero-pick-title:hover, .hero-pick-title:focus-visible { color: var(--lime); }
-.hero-pick-sub { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+.hero-pick-sub { font-size: 12px; font-weight: 600; letter-spacing: 0.03em; color: rgba(255, 255, 255, 0.62); }
 .hero-dots { display: flex; gap: 2px; margin-top: 6px; }
 .hero-dot { width: 26px; height: 26px; display: grid; place-items: center; }
 .hero-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); transition: width 0.25s, background 0.25s; }
@@ -855,3 +855,5 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 :focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
 .site-header :focus-visible, .hero :focus-visible, .section-dark :focus-visible,
 .site-footer :focus-visible, .quick-dock :focus-visible { outline-color: var(--lime); }
+.footer-link { color: inherit; text-decoration: underline; text-decoration-color: rgba(255, 255, 255, 0.3); text-underline-offset: 3px; }
+.footer-link:hover { color: var(--lime); }

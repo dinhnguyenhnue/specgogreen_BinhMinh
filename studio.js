@@ -55,6 +55,7 @@ function renderSelection() {
   byId('fixedNote').hidden = paint;
   byId('colorDot').style.background = shade;
   byId('chosenColor').textContent = color.name;
+  document.title = shortName(product) + (paint ? ' · ' + color.name : '') + ' | Sơn SPEC Bình Minh';
   byId('consult').dataset.selection = product.title + (paint ? ', gam ' + color.name + ' (màu tham khảo)' : '');
   for (const button of byId('palette').children) {
     button.setAttribute('aria-pressed', String(button.dataset.id === color.id));

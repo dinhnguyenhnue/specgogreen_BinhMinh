@@ -235,7 +235,7 @@ const PRODUCTS = [
     "cat": "filler",
     "title": "SPEC GO GREEN FILLER FOR INTERIOR & EXTERIOR",
     "sub": "Bột trét nội & ngoại thất cao cấp",
-    "img": "assets/products/spec-go-green-filler-for-interior-exterior.png",
+    "img": "assets/products/spec-go-green-filler-for-interior-exterior.webp",
     "link": "https://spec.vn/san-pham/spec-go-green-filler-for-interior-exterior/",
     "desc": "Làm phẳng bề mặt hồ vữa hoặc bê tông cả trong nhà và ngoài trời; bột dẻo mịn, nhẹ tay và trét được nhiều mét vuông.",
     "family": "SPEC GO GREEN"
@@ -244,7 +244,7 @@ const PRODUCTS = [
     "cat": "filler",
     "title": "SPEC GO GREEN FILLER FOR EXTERIOR",
     "sub": "Bột trét ngoại thất cao cấp",
-    "img": "assets/products/spec-go-green-filler-for-exterior.png",
+    "img": "assets/products/spec-go-green-filler-for-exterior.webp",
     "link": "https://spec.vn/san-pham/spec-go-green-filler-for-exterior/",
     "desc": "Lấp lỗ hổng và làm phẳng bề mặt bê tông ngoại thất giúp hệ sơn lót – sơn phủ bám chắc và bền đẹp hơn.",
     "family": "SPEC GO GREEN"
@@ -253,7 +253,7 @@ const PRODUCTS = [
     "cat": "filler",
     "title": "SPEC GO GREEN FILLER FOR INTERIOR",
     "sub": "Bột trét nội thất cao cấp",
-    "img": "assets/products/spec-go-green-filler-for-interior.png",
+    "img": "assets/products/spec-go-green-filler-for-interior.webp",
     "link": "https://spec.vn/san-pham/spec-go-green-filler-for-interior/",
     "desc": "Dẻo mịn, dễ kéo nhẹ tay, tạo nền phẳng mịn cho lớp sơn lót và sơn phủ nội thất hoàn hảo.",
     "family": "SPEC GO GREEN"
