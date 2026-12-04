@@ -128,7 +128,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
   font-size: 14px;
   transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
 }
-.btn:focus-visible { outline: 2px solid var(--lime); outline-offset: 2px; }
+.btn:focus-visible { outline-offset: 2px; }
 .btn:hover { transform: translateY(-2px); }
 .btn-lime {
   background: var(--lime);
@@ -850,3 +850,8 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .hero-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); transition: width 0.25s, background 0.25s; }
 .hero-dot[aria-pressed="true"]::before { width: 22px; border-radius: 999px; background: var(--lime); }
 .hero-dot:focus-visible { outline: 2px solid var(--lime); border-radius: 6px; }
+
+/* Keyboard focus: dark green ring on light sections, lime on dark ones */
+:focus-visible { outline: 3px solid var(--emerald); outline-offset: 2px; }
+.site-header :focus-visible, .hero :focus-visible, .section-dark :focus-visible,
+.site-footer :focus-visible, .quick-dock :focus-visible { outline-color: var(--lime); }
