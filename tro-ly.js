@@ -146,7 +146,7 @@
     ['contact', /\b(lien he|lien lac|zalo|hotline|sdt|so dt|dien thoai|goi dien|nhan tin)\b/],
     ['trends', /\b(phoi canh|xu huong|phoi mau)\b/],
     ['palette', /\bmau\b/],
-    ['products', /\b(san pham|danh muc|loai son|dong son|noi that|ngoai that|bot tret|son lot|chong tham)\b/],
+    ['products', /\b(san pham|danh muc|loai son|dong son|noi that|ngoai that|bot tret|son lot|chong tham|keo dan gach|cha ron|son tay|son du an|suporseal|taket)\b/],
     ['standards', /\b(tieu chuan|eco|tieu chi xanh)\b/],
     ['address', /\b(dia chi|o dau|ban do|maps?|chi duong|duong di|vi tri|den cua hang)\b/],
     ['navigate', /\b(chuyen muc|dieu huong|tren web|cac muc|tim muc)\b/]

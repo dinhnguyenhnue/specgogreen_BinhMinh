@@ -13,8 +13,12 @@ Landing page giới thiệu dòng sơn **SPEC GO GREEN** và **Trung tâm phối
 - `catalog.js` — Dữ liệu sản phẩm và gam màu dùng chung cho hai trang
 - `studio.js`, `studio.css` — Bộ chọn sơn và giao diện trang sản phẩm
 - `styles.css` — Giao diện phong cách kiến trúc xanh hiện đại (`spec.vn` eco palette + MotionSites hero)
-- `app.js` — Bộ thử phối màu xu hướng, danh mục lọc 21 sản phẩm SPEC GO GREEN chính hãng và công cụ dự toán định mức sơn
-- `assets/` — Hình ảnh thực tế cửa hàng (`dai-ly-binh-minh.jpg`), 5 không gian phối màu, logo và 21 ảnh lon/thùng sơn từ `spec.vn`
+- `app.js` — Bộ thử phối màu, bộ lọc theo dòng và hạng mục, công cụ dự toán sơn.
+- `assets/` — Ảnh cửa hàng, logo và ảnh bao bì cho các sản phẩm trong danh mục.
+
+## Phạm vi danh mục
+
+Đối chiếu ngày 04/12/2026 với [danh mục chính thức của SPEC](https://spec.vn/san-pham/) và hai trang của API công khai `/wp-json/wc/store/v1/products?per_page=100`. Có 138 sản phẩm thuộc 8 dòng, trong đó GO GREEN có 21 sản phẩm. Danh mục gồm cả sơn, bột trét và vật liệu phụ trợ. Bình Minh xác nhận tình trạng hàng, màu pha và giá khi khách liên hệ.
 
 ## Xem trực tiếp
 Mở `index.html` bằng trình duyệt hoặc chạy server tĩnh bất kỳ:

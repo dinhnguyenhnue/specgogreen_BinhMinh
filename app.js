@@ -13,6 +13,14 @@ const FEATURED_SLUGS = new Set([
   'SPEC GO GREEN PERFECT PRIMER FOR EXTERIOR'
 ]);
 
+// First eight listings in SPEC's public catalog ordered by publication date, 2026-12-04.
+const RECENT_LISTINGS = new Set([
+  'spec-moss-mold-remover-paint', 'spec-grout-s09', 'spec-grout-s10',
+  'spec-tile-adhesive-s33', 'spec-tile-adhesive-s44',
+  'spec-cement-based-waterproofing-st20', 'spec-roofing-sr07',
+  'spec-hello-alkali-block-primer-for-interior'
+]);
+
 // Color Trend Swatches
 const swatchList = document.getElementById('swatchList');
 const wallMain = document.getElementById('wallMain');
@@ -66,23 +74,53 @@ setSwatch(SWATCHES[0].id);
 // Product Catalog & Filtering
 const productGrid = document.getElementById('productGrid');
 const filterBar = document.getElementById('filterBar');
+const familyFilter = document.getElementById('catalogFamily');
+for (const family of PRODUCT_FAMILIES) {
+  familyFilter.add(new Option(familyLabel(family), family));
+}
 
-function renderProducts(cat = 'featured') {
-  const list = cat === 'all'
-    ? PRODUCTS
-    : cat === 'featured'
-      ? PRODUCTS.filter(p => FEATURED_SLUGS.has(p.title))
-      : PRODUCTS.filter(p => p.cat === cat);
+function catalogItems(cat) {
+  const family = familyFilter.value;
+  return PRODUCTS.filter(p => {
+    if (family && p.family !== family) return false;
+    if (cat === 'featured') return FEATURED_SLUGS.has(p.title);
+    if (cat === 'recent') return RECENT_LISTINGS.has(productId(p));
+    return cat === 'all' || matchesCategory(p, cat);
+  });
+}
+
+function buildFilters() {
+  filterBar.replaceChildren();
+  const labels = { featured: 'Chủ lực', all: 'Tất cả', recent: 'Hãng đăng gần đây', ...CAT_LABEL };
+  for (const [cat, label] of Object.entries(labels)) {
+    const count = catalogItems(cat).length;
+    if (!count) continue;
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.className = 'filter-tab';
+    button.dataset.cat = cat;
+    button.textContent = label + ' (' + count + ')';
+    filterBar.append(button);
+  }
+}
+
+function renderProducts(cat) {
+  for (const button of filterBar.children) {
+    const active = button.dataset.cat === cat;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', String(active));
+  }
+  const list = catalogItems(cat);
   productGrid.innerHTML = list.map(p => `
     <article class="product-card">
       <div class="product-media">
         <span class="product-cat-badge">${CAT_LABEL[p.cat]}</span>
-        <img src="${p.img}" alt="${p.title}" />
+        <img src="${p.img}" alt="${p.title}" loading="lazy" />
       </div>
       <div class="product-body">
         <h3>${p.title}</h3>
         <div class="product-sub">${p.sub}</div>
-        <p class="product-desc">${p.desc}</p>
+        ${p.desc ? `<p class="product-desc">${p.desc}</p>` : ''}
         <div class="product-foot">
           <a href="${p.link}" target="_blank" rel="noopener" class="product-link">Thông số trên spec.vn ↗</a>
           <a href="${selectionLink(p)}" class="btn btn-lime">${offersColor(p) ? 'Chọn màu' : 'Chọn sản phẩm'} →</a>
@@ -95,11 +133,13 @@ function renderProducts(cat = 'featured') {
 filterBar.addEventListener('click', e => {
   const btn = e.target.closest('.filter-tab');
   if (!btn) return;
-  document.querySelectorAll('.filter-tab').forEach(b => b.classList.remove('active'));
-  btn.classList.add('active');
   renderProducts(btn.dataset.cat);
 });
-
+familyFilter.addEventListener('change', () => {
+  buildFilters();
+  renderProducts('all');
+});
+buildFilters();
 renderProducts('featured');
 
 // Paint Estimator

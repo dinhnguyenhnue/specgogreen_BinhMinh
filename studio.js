@@ -14,17 +14,24 @@ let product = PRODUCTS.find(p => productId(p) === initial.get('son')) || PRODUCT
 let color = colors.find(c => c.id === initial.get('mau')) || colors[0];
 
 function shortName(p) {
+  if (p.family !== 'SPEC GO GREEN') return p.title;
   return p.title.replace('SPEC GO GREEN ', '').toLowerCase().replace(/\b\w/g, c => c.toUpperCase()).replace('Uv', 'UV');
 }
 
 for (const [id, label] of Object.entries(CAT_LABEL)) {
   categorySelect.add(new Option(label, id));
 }
-function showCategory() {
-  categorySelect.value = product.cat;
+function showCategory(category = product.cat) {
+  categorySelect.value = category;
   productSelect.replaceChildren();
-  for (const p of PRODUCTS.filter(p => p.cat === product.cat)) {
-    productSelect.add(new Option(shortName(p), productId(p)));
+  const eligible = PRODUCTS.filter(p => matchesCategory(p, category));
+  for (const family of PRODUCT_FAMILIES) {
+    const group = document.createElement('optgroup');
+    group.label = familyLabel(family);
+    for (const p of eligible.filter(p => p.family === family)) {
+      group.append(new Option(shortName(p), productId(p)));
+    }
+    if (group.children.length) productSelect.append(group);
   }
   productSelect.value = productId(product);
 }
@@ -35,7 +42,7 @@ function renderSelection() {
   byId('sample').style.setProperty('--shade', shade);
   const darkWall = paint && ['green', 'emerald'].includes(color.id);
   byId('sample').style.setProperty('--sample-ink', darkWall ? '#fff' : '#15291b');
-  byId('sampleLabel').textContent = paint ? 'Mẫu màu tham khảo' : 'SPEC GO GREEN';
+  byId('sampleLabel').textContent = paint ? 'Mẫu màu tham khảo' : product.family;
   byId('sampleName').textContent = paint ? color.name : CAT_LABEL[product.cat];
   byId('sampleProduct').textContent = shortName(product);
   byId('sampleCategory').textContent = CAT_LABEL[product.cat];
@@ -81,8 +88,8 @@ byId('viewSample').addEventListener('click', () => {
   byId('sample').scrollIntoView({ block: 'center' });
 });
 categorySelect.addEventListener('change', () => {
-  product = PRODUCTS.find(p => p.cat === categorySelect.value);
-  showCategory();
+  product = PRODUCTS.find(p => matchesCategory(p, categorySelect.value));
+  showCategory(categorySelect.value);
   updateSelection();
 });
 productSelect.addEventListener('change', () => {
