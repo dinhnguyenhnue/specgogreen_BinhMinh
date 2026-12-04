@@ -214,8 +214,9 @@ function showHeroPick(i) {
   const p = HERO_PICKS[heroIndex];
   heroImg.classList.add('is-swapping');
   setTimeout(() => {
-    heroImg.src = p.img;
-    heroImg.alt = p.vi + ' — ' + p.title;
+    const cur = HERO_PICKS[heroIndex]; // the latest pick wins after rapid taps
+    heroImg.src = cur.img;
+    heroImg.alt = cur.vi + ' — ' + cur.title;
     heroImg.classList.remove('is-swapping');
   }, 220);
   document.getElementById('heroFamily').textContent = 'Dòng ' + familyLabel(p.family);
@@ -245,6 +246,19 @@ if (heroImg && HERO_PICKS.length) {
     heroDots.append(dot);
   });
   const card = heroImg.closest('.hero-card');
+  document.getElementById('heroPrev').addEventListener('click', () => { showHeroPick(heroIndex - 1); startHeroRotation(); });
+  document.getElementById('heroNext').addEventListener('click', () => { showHeroPick(heroIndex + 1); startHeroRotation(); });
+  // Horizontal swipe on the product image; vertical scrolling stays native (touch-action: pan-y).
+  const swipeArea = heroImg.parentElement;
+  let swipeX = null;
+  swipeArea.addEventListener('pointerdown', e => { swipeX = e.clientX; });
+  swipeArea.addEventListener('pointerup', e => {
+    if (swipeX === null) return;
+    const dx = e.clientX - swipeX;
+    swipeX = null;
+    if (Math.abs(dx) > 40) { showHeroPick(heroIndex + (dx < 0 ? 1 : -1)); startHeroRotation(); }
+  });
+  swipeArea.addEventListener('pointercancel', () => { swipeX = null; });
   card.addEventListener('mouseenter', () => clearInterval(heroTimer));
   card.addEventListener('mouseleave', startHeroRotation);
   card.addEventListener('focusin', () => clearInterval(heroTimer));

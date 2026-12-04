@@ -10,8 +10,8 @@
   dialog.setAttribute('aria-labelledby', 'chatTitle');
   dialog.innerHTML = `
     <header class="chat-head">
-      <img src="assets/logo-spec.png" alt="SPEC" width="50">
-      <div><h2 id="chatTitle">Trợ lý Bình Minh</h2><span>Hỗ trợ tự động của đại lý sơn</span></div>
+      <img src="assets/tro-ly-spec.svg" alt="" width="50" height="50">
+      <div><h2 id="chatTitle">Trợ lý SPEC Bình Minh</h2><span>Hỗ trợ tự động của đại lý sơn</span></div>
       <button class="chat-close" type="button" aria-label="Đóng trò chuyện">×</button>
     </header>
     <div class="chat-log" role="log" aria-label="Nội dung trò chuyện" aria-relevant="additions"></div>
