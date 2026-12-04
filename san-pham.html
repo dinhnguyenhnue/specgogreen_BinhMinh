@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Chọn sơn &amp; thử màu | SPEC GO GREEN Bình Minh</title>
+  <meta name="description" content="Khám phá 21 sản phẩm SPEC GO GREEN, thử gam màu và chuẩn bị yêu cầu tư vấn cho đại lý Bình Minh tại Nghệ An.">
+  <link rel="icon" href="assets/logo-spec.png">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="studio.css">
+</head>
+<body>
+  <header class="studio-header">
+    <div class="studio-width studio-nav">
+      <a class="studio-brand" href="index.html">
+        <img src="assets/logo-spec.png" alt="SPEC">
+        <span>Bình Minh<small>ĐẠI LÝ SƠN</small></span>
+      </a>
+      <nav aria-label="Điều hướng chính">
+        <a href="index.html">Trang chủ</a>
+        <a href="san-pham.html" aria-current="page">Sản phẩm &amp; màu sơn</a>
+        <a href="index.html#dai-ly">Đại lý</a>
+      </nav>
+      <a class="studio-phone" href="tel:0913275122">Gọi 0913 275 122</a>
+    </div>
+  </header>
+  <main class="studio-width">
+    <div class="studio-intro">
+      <h1>Chọn sơn <em>&amp; thử màu</em></h1>
+      <p>Khám phá 21 dòng SPEC GO GREEN và chọn gam màu cho công trình của bạn.</p>
+    </div>
+    <noscript>Vui lòng bật JavaScript để sử dụng bộ chọn sơn, hoặc gọi 0913 275 122 để được tư vấn.</noscript>
+    <div class="studio-layout">
+      <div>
+        <figure class="sample" id="sample" tabindex="-1">
+          <div class="sample-wall">
+            <div class="sample-light" aria-hidden="true"></div>
+            <div class="sample-title"><small id="sampleLabel">Mẫu màu tham khảo</small><strong id="sampleName">Xanh lá thiên nhiên</strong></div>
+            <div class="sample-plinth" aria-hidden="true"></div>
+            <img id="can" src="assets/products/spec-go-green-breezy-interior-paint.png" alt="Sơn SPEC GO GREEN Breezy Interior Paint">
+          </div>
+          <figcaption><strong id="sampleProduct">Breezy Interior Paint</strong><span id="sampleCategory">Nội thất</span></figcaption>
+        </figure>
+      </div>
+      <section class="controls" aria-label="Lựa chọn sản phẩm và màu sơn">
+        <div class="control-heading"><h2>Dòng sản phẩm</h2><a href="index.html#san-pham">Xem danh mục ↗</a></div>
+        <div class="product-fields">
+          <label>Hạng mục<select id="category"></select></label>
+          <label>Dòng sơn<select id="product"></select></label>
+        </div>
+        <p id="productSub" class="product-summary"></p>
+        <p id="productDesc" class="product-detail"></p>
+        <a class="spec-link" id="specLink" target="_blank" rel="noopener">Thông số từ SPEC ↗</a>
+        <section class="palette-section" id="paletteSection" aria-labelledby="paletteTitle">
+          <div class="control-heading"><h2 id="paletteTitle">Bảng màu</h2><span id="colorCount"></span></div>
+          <div id="palette" class="palette" role="group" aria-label="Chọn gam màu tham khảo"></div>
+          <div class="chosen-color"><i id="colorDot"></i><strong id="chosenColor" aria-live="polite"></strong><button class="preview-link" id="viewSample" type="button">Xem mẫu ↑</button></div>
+          <p class="color-note">Màu trên màn hình mang tính tham khảo. Đại lý sẽ đối chiếu thẻ màu thực tế trước khi pha.</p>
+        </section>
+        <p class="fixed-note" id="fixedNote" hidden>Dòng này có quy cách màu riêng. Đại lý sẽ tư vấn theo bề mặt thi công.</p>
+        <button class="consult" id="consult" type="button">Hỏi giá lựa chọn này <span aria-hidden="true">→</span></button>
+      </section>
+    </div>
+  </main>
+  <footer class="studio-footer"><div class="studio-width"><strong>Đại lý sơn Bình Minh</strong><span>SN 36, Ngõ 33, Nguyễn Thái Học, P. Thành Vinh, Nghệ An</span></div></footer>
+  <dialog id="inquiry" aria-labelledby="inquiryTitle">
+    <form method="dialog"><button aria-label="Đóng" class="close-dialog">×</button></form>
+    <h2 id="inquiryTitle">Hỏi giá tại Bình Minh</h2>
+    <p>Sao chép nội dung bên dưới rồi dán vào cuộc trò chuyện Zalo với đại lý.</p>
+    <label for="message">Lựa chọn của bạn</label>
+    <textarea id="message" readonly rows="4"></textarea>
+    <div class="dialog-actions">
+      <button id="copy" type="button">Sao chép nội dung</button>
+      <a href="https://zalo.me/0913275122" target="_blank" rel="noopener">Mở Zalo ↗</a>
+    </div>
+    <p role="status" id="copyStatus"></p>
+  </dialog>
+  <script src="catalog.js"></script>
+  <script src="studio.js"></script>
+</body>
+</html>
