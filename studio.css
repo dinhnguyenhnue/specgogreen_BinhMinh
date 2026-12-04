@@ -79,6 +79,7 @@ body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
   #can { height: 75%; right: 6%; bottom: 11%; }
   .control-heading h2 { font-size: 26px; }
   .palette { grid-template-columns: repeat(5,1fr); }
+  .product-fields { grid-template-columns: 1fr; }
   .preview-link { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
   .studio-footer > div { flex-direction: column; align-items: flex-start; }
 }
