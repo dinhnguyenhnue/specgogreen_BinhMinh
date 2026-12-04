@@ -830,8 +830,9 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .steps .pillar-card { display: flex; flex-direction: column; }
 .step-num { font-family: "Barlow Condensed", sans-serif; font-size: 40px; font-weight: 800; line-height: 1; color: var(--emerald); margin-bottom: 14px; }
 .steps p { flex: 1; }
-.step-link { margin-top: 16px; font-size: 14px; font-weight: 700; color: var(--emerald); }
+.step-link { margin-top: 6px; font-size: 14px; font-weight: 700; color: var(--emerald); }
 .step-link:hover, .step-link:focus-visible { text-decoration: underline; }
 @media (max-width: 980px) { .steps { grid-template-columns: 1fr; } }
 .calc-status { flex-basis: 100%; font-size: 12.5px; font-weight: 600; color: var(--emerald); }
 .calc-status:empty { display: none; }
+.product-link, .step-link { display: inline-flex; align-items: center; min-height: 44px; }

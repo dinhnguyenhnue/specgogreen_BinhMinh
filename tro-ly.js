@@ -141,7 +141,7 @@
 
   // Match complete words after folding Vietnamese accents for customers typing without dấu.
   const intents = [
-    ['estimate', /\b(du toan|dinh muc|dien tich|luong son|bao nhieu (lit|thung|kg))\b/],
+    ['estimate', /\b(du toan|dinh muc|dien tich|luong son|bao nhieu (lit|thung|kg))\b|\d\s*m[2²]/],
     ['price', /\b(gia|dat lich|hen|bao nhieu tien|bao nhieu mot|uu dai|chi phi|khuyen mai|bao nhieu)\b/],
     ['contact', /\b(lien he|lien lac|zalo|hotline|sdt|so dt|dien thoai|goi dien|nhan tin)\b/],
     ['trends', /\b(phoi canh|xu huong|phoi mau)\b/],
