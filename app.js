@@ -265,3 +265,10 @@ if (heroImg && HERO_PICKS.length) {
   card.addEventListener('focusout', startHeroRotation);
   startHeroRotation();
 }
+
+// News track arrows: scroll by one card.
+const newsTrack = document.getElementById('newsTrack');
+document.querySelectorAll('.news-arrow').forEach(btn => btn.addEventListener('click', () => {
+  const card = newsTrack.querySelector('.news-card');
+  newsTrack.scrollBy({ left: Number(btn.dataset.dir) * (card.offsetWidth + 24), behavior: 'smooth' });
+}));
