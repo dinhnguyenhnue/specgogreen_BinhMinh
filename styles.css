@@ -836,3 +836,17 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .calc-status { flex-basis: 100%; font-size: 12.5px; font-weight: 600; color: var(--emerald); }
 .calc-status:empty { display: none; }
 .product-link, .step-link { display: inline-flex; align-items: center; min-height: 44px; }
+
+/* Hero rotating product card */
+.hero-can-img { transition: opacity 0.22s ease; }
+.hero-can-img.is-swapping { opacity: 0; }
+.hero-pick { display: flex; flex-direction: column; gap: 4px; min-height: 92px; margin-top: 6px; }
+.hero-pick-family { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); }
+.hero-pick-title { font-size: 17px; font-weight: 800; line-height: 1.25; color: var(--white); }
+.hero-pick-title:hover, .hero-pick-title:focus-visible { color: var(--lime); }
+.hero-pick-sub { font-size: 13px; color: rgba(255, 255, 255, 0.72); }
+.hero-dots { display: flex; gap: 2px; margin-top: 6px; }
+.hero-dot { width: 26px; height: 26px; display: grid; place-items: center; }
+.hero-dot::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: rgba(255, 255, 255, 0.3); transition: width 0.25s, background 0.25s; }
+.hero-dot[aria-pressed="true"]::before { width: 22px; border-radius: 999px; background: var(--lime); }
+.hero-dot:focus-visible { outline: 2px solid var(--lime); border-radius: 6px; }

@@ -48,3 +48,19 @@
   #storeChat { inset: auto 8px max(8px,env(safe-area-inset-bottom)) auto; width: calc(100vw - 16px); height: min(560px,calc(100dvh - 16px)); }
   .chat-topics button, .chat-entry a, .chat-entry button { min-height: 44px; }
 }
+
+/* Dock buttons share one type style; the assistant button used Segoe UI before. */
+.quick-dock .chat-launch { font: 800 13.5px/1.2 var(--sans); border: 0; padding: 10px 18px; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.28); }
+@media (max-width: 680px) {
+  .quick-dock .dock-pill, .quick-dock .chat-launch { font-size: 12.5px; padding: 8px 10px; gap: 6px; }
+}
+
+/* Netlify injects a "Powered by Netlify" badge (bottom-right, ~64px tall) on this host: keep our buttons above it. */
+body:has(#nl-badge-frame) .quick-dock,
+body:has(#nl-badge-frame) .studio-chat-dock { bottom: 72px; }
+body:has(#nl-badge-frame) #storeChat { bottom: 72px; height: min(580px, calc(100dvh - 88px)); }
+body:has(#nl-badge-frame) .site-footer,
+body:has(#nl-badge-frame) .studio-footer { padding-bottom: 140px; }
+@media (max-width: 680px) {
+  body:has(#nl-badge-frame) #storeChat { height: min(560px, calc(100dvh - 80px)); }
+}

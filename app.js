@@ -192,3 +192,57 @@ if (heroSource && innerWidth > 680 && !navigator.connection?.saveData && !matchM
   heroSource.src = heroSource.dataset.src;
   heroSource.parentElement.load();
 }
+
+// Hero card: one signature product per SPEC family, rotating.
+const HERO_PICKS = [
+  'spec-go-green-counter-uv-for-exterior', 'spec-ceo-completely-exterior', 'spec-walli-xtra-glow-for-interior',
+  'spec-hello-antihot-hot', 'spec-eko-ngoai-that-thach-thuc-thoi-tiet', 'spec-taket-super-wall-for-exterior',
+  'suporseal-roofing-rf02', 'spec-roofing-sr07'
+].map(id => PRODUCTS.find(p => productId(p) === id)).filter(Boolean);
+const heroImg = document.getElementById('heroCanImg');
+const heroDots = document.getElementById('heroDots');
+let heroIndex = 0;
+let heroTimer;
+
+function showHeroPick(i) {
+  heroIndex = (i + HERO_PICKS.length) % HERO_PICKS.length;
+  const p = HERO_PICKS[heroIndex];
+  heroImg.classList.add('is-swapping');
+  setTimeout(() => {
+    heroImg.src = p.img;
+    heroImg.alt = 'Sơn ' + p.title;
+    heroImg.classList.remove('is-swapping');
+  }, 220);
+  document.getElementById('heroFamily').textContent = 'Dòng ' + familyLabel(p.family);
+  const title = document.getElementById('heroTitle');
+  title.textContent = p.title;
+  title.href = selectionLink(p);
+  document.getElementById('heroSub').textContent = p.sub;
+  [...heroDots.children].forEach((d, j) => d.setAttribute('aria-pressed', String(j === heroIndex)));
+}
+
+function startHeroRotation() {
+  clearInterval(heroTimer);
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    heroTimer = setInterval(() => showHeroPick(heroIndex + 1), 4000);
+  }
+}
+
+if (heroImg && HERO_PICKS.length) {
+  HERO_PICKS.forEach((p, j) => {
+    new Image().src = p.img;
+    const dot = document.createElement('button');
+    dot.type = 'button';
+    dot.className = 'hero-dot';
+    dot.setAttribute('aria-label', familyLabel(p.family));
+    dot.setAttribute('aria-pressed', String(j === 0));
+    dot.addEventListener('click', () => { showHeroPick(j); startHeroRotation(); });
+    heroDots.append(dot);
+  });
+  const card = heroImg.closest('.hero-card');
+  card.addEventListener('mouseenter', () => clearInterval(heroTimer));
+  card.addEventListener('mouseleave', startHeroRotation);
+  card.addEventListener('focusin', () => clearInterval(heroTimer));
+  card.addEventListener('focusout', startHeroRotation);
+  startHeroRotation();
+}
