@@ -9,7 +9,6 @@ const colors = [
 const byId = id => document.getElementById(id);
 const categorySelect = byId('category');
 const productSelect = byId('product');
-const inquiry = byId('inquiry');
 const initial = new URLSearchParams(location.hash.startsWith('#son=') ? location.hash.slice(1) : location.search);
 let product = PRODUCTS.find(p => productId(p) === initial.get('son')) || PRODUCTS.find(p => p.img === SWATCHES[0].can);
 let color = colors.find(c => c.id === initial.get('mau')) || colors[0];
@@ -49,6 +48,7 @@ function renderSelection() {
   byId('fixedNote').hidden = paint;
   byId('colorDot').style.background = shade;
   byId('chosenColor').textContent = color.name;
+  byId('consult').dataset.selection = product.title + (paint ? ', gam ' + color.name + ' (màu tham khảo)' : '');
   for (const button of byId('palette').children) {
     button.setAttribute('aria-pressed', String(button.dataset.id === color.id));
   }
@@ -88,23 +88,6 @@ categorySelect.addEventListener('change', () => {
 productSelect.addEventListener('change', () => {
   product = PRODUCTS.find(p => productId(p) === productSelect.value);
   updateSelection();
-});
-byId('consult').addEventListener('click', () => {
-  const selectedColor = offersColor(product) ? ', gam ' + color.name + ' (màu tham khảo)' : '';
-  byId('message').value = 'Chào đại lý Bình Minh, tôi muốn hỏi giá ' + product.title + selectedColor + '. Nhờ đại lý tư vấn giúp tôi.';
-  byId('copyStatus').textContent = '';
-  inquiry.showModal();
-});
-byId('copy').addEventListener('click', async () => {
-  const message = byId('message');
-  try {
-    await navigator.clipboard.writeText(message.value);
-    byId('copyStatus').textContent = 'Đã sao chép. Bạn có thể mở Zalo và dán nội dung.';
-  } catch {
-    message.focus();
-    message.select();
-    byId('copyStatus').textContent = 'Nội dung đã được chọn. Dùng lệnh Sao chép trên thiết bị của bạn.';
-  }
 });
 showCategory();
 renderSelection();

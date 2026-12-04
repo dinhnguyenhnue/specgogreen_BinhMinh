@@ -8,6 +8,7 @@
   <link rel="icon" href="assets/logo-spec.png">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="studio.css">
+  <link rel="stylesheet" href="tro-ly.css">
 </head>
 <body>
   <header class="studio-header">
@@ -63,19 +64,9 @@
     </div>
   </main>
   <footer class="studio-footer"><div class="studio-width"><strong>Đại lý sơn Bình Minh</strong><span>SN 36, Ngõ 33, Nguyễn Thái Học, P. Thành Vinh, Nghệ An</span></div></footer>
-  <dialog id="inquiry" aria-labelledby="inquiryTitle">
-    <form method="dialog"><button aria-label="Đóng" class="close-dialog">×</button></form>
-    <h2 id="inquiryTitle">Hỏi giá tại Bình Minh</h2>
-    <p>Sao chép nội dung bên dưới rồi dán vào cuộc trò chuyện Zalo với đại lý.</p>
-    <label for="message">Lựa chọn của bạn</label>
-    <textarea id="message" readonly rows="4"></textarea>
-    <div class="dialog-actions">
-      <button id="copy" type="button">Sao chép nội dung</button>
-      <a href="https://zalo.me/0913275122" target="_blank" rel="noopener">Mở Zalo ↗</a>
-    </div>
-    <p role="status" id="copyStatus"></p>
-  </dialog>
+  <div class="studio-chat-dock"><button type="button" class="chat-launch" aria-haspopup="dialog" aria-controls="storeChat">Trợ lý</button></div>
   <script src="catalog.js"></script>
   <script src="studio.js"></script>
+  <script src="tro-ly.js"></script>
 </body>
 </html>

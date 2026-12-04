@@ -9,6 +9,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=Be+Vietnam+Pro:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="tro-ly.css" />
 </head>
 <body>
 
@@ -298,7 +299,7 @@
           </div>
 
           <div class="dealer-details">
-            <div class="info-box">
+            <div class="info-box" id="lien-he" tabindex="-1">
               <div class="info-row">
                 <div class="info-icon">
                   <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
@@ -329,7 +330,7 @@
             </div>
 
             <!-- Interactive Paint Estimator -->
-            <div class="calc-card">
+            <div class="calc-card" id="du-toan" tabindex="-1">
               <strong style="font-size:16px;display:block;">Dự toán nhanh lượng sơn cho nhà của bạn</strong>
               <span style="font-size:12.5px;color:var(--ink-muted);">Ước tính tham khảo theo định mức phủ tiêu chuẩn 2 lớp</span>
               <div class="calc-grid">
@@ -381,11 +382,13 @@
       Gọi 0913 275 122
     </a>
     <a href="https://zalo.me/0913275122" target="_blank" rel="noopener" class="dock-pill dock-zalo">
-      Nhắn Zalo ngay
+      Nhắn Zalo
     </a>
+    <button type="button" class="chat-launch" aria-haspopup="dialog" aria-controls="storeChat">Trợ lý</button>
   </div>
 
   <script src="catalog.js"></script>
   <script src="app.js"></script>
+  <script src="tro-ly.js"></script>
 </body>
 </html>

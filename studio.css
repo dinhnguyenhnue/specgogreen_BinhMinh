@@ -3,7 +3,7 @@ body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
 [hidden] { display: none !important; }
 .studio-width { width: min(1320px, 92%); margin: 0 auto; }
 .studio-header { border-bottom: 1px solid #cdd2c6; }
-.studio-nav, .studio-brand, .studio-nav nav, .studio-footer > div, .dialog-actions {
+.studio-nav, .studio-brand, .studio-nav nav, .studio-footer > div {
   display: flex; align-items: center;
 }
 .studio-nav { min-height: 76px; justify-content: space-between; gap: 20px; }
@@ -35,12 +35,12 @@ body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
 .sample figcaption strong { font-size: 16px; }
 .sample figcaption span { font-size: 13px; white-space: nowrap; }
 .control-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 8px; }
-.control-heading h2, dialog h2 { font: 500 30px/1.25 Georgia, serif; letter-spacing: -.035em; }
+.control-heading h2 { font: 500 30px/1.25 Georgia, serif; letter-spacing: -.035em; }
 .control-heading a, .spec-link { font-size: 13px; text-decoration: underline; text-underline-offset: 4px; }
 .control-heading span, .color-note, .product-detail, .fixed-note { color: #546153; }
 .control-heading span { font-size: 13px; }
 .product-fields { display: grid; grid-template-columns: minmax(106px,.72fr) minmax(0,1.5fr); gap: 12px; margin: 16px 0; }
-.product-fields label, dialog label { font-size: 13px; font-weight: 650; }
+.product-fields label { font-size: 13px; font-weight: 650; }
 .product-fields select { display: block; margin-top: 4px; width: 100%; min-height: 44px; padding: 8px 6px; font: 500 15px "Segoe UI", sans-serif; color: #20332a; border: 1px solid #a9b2a5; border-radius: 4px; background: #fcfcf7; }
 .product-summary { font-size: 16px; font-weight: 650; }
 .product-detail { margin: 5px 0; font-size: 14px; line-height: 1.6; }
@@ -55,21 +55,12 @@ body { color: #20332a; font-family: "Segoe UI", Arial, sans-serif; }
 .chosen-color i { width: 15px; height: 15px; border-radius: 50%; border: 1px solid #0002; }
 .preview-link { display: none; }
 .color-note { font-size: 13px; line-height: 1.55; margin-top: 5px; }
-.consult, .dialog-actions a { background: #213e2c; color: white; border-radius: 4px; font-weight: 600; }
+.consult { background: #213e2c; color: white; border-radius: 4px; font-weight: 600; }
 .consult { display: flex; justify-content: space-between; align-items: center; width: 100%; margin-top: 20px; padding: 11px 18px; }
 .consult span { font-size: 22px; }
-.consult:hover, .dialog-actions a:hover { background: #315b40; }
+.consult:hover { background: #315b40; }
 .studio-footer { border-top: 1px solid #cdd2c6; padding: 22px 0; color: #536052; font-size: 13px; }
 .studio-footer > div { justify-content: space-between; gap: 12px; }
-dialog { margin: auto; padding: 30px; border: 1px solid #b3bcae; border-radius: 10px; background: #f7f6f0; color: inherit; max-width: min(460px,92vw); }
-dialog::backdrop { background: #16251dd6; }
-dialog p { margin: 12px 0; font-size: 15px; }
-.close-dialog { float: right; width: 44px; height: 44px; font-size: 25px; line-height: 1; }
-dialog textarea { display: block; width: 100%; margin: 6px 0 14px; border: 1px solid #a5b19f; padding: 10px; font: inherit; border-radius: 4px; resize: vertical; }
-.dialog-actions { gap: 10px; flex-wrap: wrap; }
-.dialog-actions > * { padding: 10px 15px; font-size: 15px; }
-.dialog-actions button { border: 1px solid #526452; border-radius: 4px; }
-#copyStatus:empty { display: none; }
 :focus-visible { outline: 3px solid #2468ad; outline-offset: 2px; }
 @media (min-width: 761px) and (max-width: 1150px) { .palette { grid-template-columns: repeat(5,1fr); } }
 @media (max-width: 760px) {
