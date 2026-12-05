@@ -47,6 +47,8 @@ body { color: #20332a; font-family: "Nunito Sans", system-ui, sans-serif; }
 .spec-link { display: inline-block; padding: 5px 0; }
 .palette-sub { margin: 14px 0 0; font: 700 13px/1.3 "Nunito Sans", system-ui, sans-serif; color: #4a5c4e; text-transform: uppercase; letter-spacing: .04em; }
 .palette-sub a { margin-left: 6px; text-transform: none; letter-spacing: 0; font-weight: 600; color: #1f603b; }
+.color-search { width: 100%; margin-top: 10px; min-height: 44px; padding: 8px 12px; border: 1px solid #bfcab8; border-radius: 8px; background: #fff; font: 16px "Nunito Sans", system-ui, sans-serif; color: #203629; }
+.color-empty { margin: 10px 0 0; font-size: 14px; color: #4a5c4e; }
 .palette.palette-spec { grid-template-columns: repeat(auto-fill, minmax(40px, 1fr)); max-height: 300px; overflow-y: auto; padding: 2px; }
 .palette-section, .fixed-note { margin-top: 18px; border-top: 1px solid #c5ccbf; padding-top: 18px; }
 .palette { display: grid; grid-template-columns: repeat(10,minmax(0,1fr)); gap: 5px; margin: 12px 0 8px; }

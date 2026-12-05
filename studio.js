@@ -85,6 +85,16 @@ for (const c of allColors) {
   });
   byId(colors.includes(c) ? 'palette' : 'paletteSpec').appendChild(button);
 }
+byId('colorSearch').addEventListener('input', event => {
+  const query = event.target.value.trim().toLowerCase().replace(/\s+/g, ' ');
+  let shown = 0;
+  for (const button of byId('paletteSpec').children) {
+    const match = button.title.toLowerCase().replace(' · ', ' ').includes(query.replace(' · ', ' '));
+    button.hidden = !match;
+    shown += match;
+  }
+  byId('colorEmpty').hidden = shown > 0;
+});
 byId('colorCount').textContent = allColors.length + ' màu';
 byId('viewSample').addEventListener('click', () => {
   byId('sample').focus({ preventScroll: true });
