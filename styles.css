@@ -32,7 +32,7 @@ html, body {
   font-family: var(--sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
-  overflow-x: hidden;
+  overflow-x: clip;
   scroll-behavior: smooth;
 }
 
@@ -816,8 +816,6 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 .product-link, .step-link { display: inline-flex; align-items: center; min-height: 44px; }
 
 /* Hero rotating product card */
-.hero-can-img { transition: opacity 0.22s ease; }
-.hero-can-img.is-swapping { opacity: 0; }
 .hero-pick { display: flex; flex-direction: column; gap: 4px; min-height: 92px; margin-top: 6px; }
 .hero-pick-family { font-size: 11.5px; font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase; color: var(--lime); }
 .hero-pick-title { font-size: 19px; font-weight: 800; line-height: 1.25; color: var(--white); }
@@ -859,3 +857,37 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 @media (max-width: 980px) { .news-track { grid-auto-columns: calc((100% - 24px) / 2); } }
 @media (max-width: 680px) { .news-track { grid-auto-columns: 84%; gap: 14px; } .news-arrows { display: none; } }
 @media (max-width: 680px) { .hero h1 { font-size: clamp(25px, 7.4vw, 30px); } }
+
+/* 3D room (room3d.js), shared by the homepage studio and the product page */
+.room-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; cursor: grab; touch-action: pan-y; }
+.room-canvas:active { cursor: grabbing; }
+.room-canvas:focus-visible { outline: 3px solid #c6f35c; outline-offset: -4px; }
+.room-stage.has-3d .room-scene { visibility: hidden; }
+.room-hint { position: absolute; left: 50%; bottom: 72px; transform: translateX(-50%); padding: 8px 14px; border-radius: 999px; background: rgba(9, 26, 17, 0.78); color: #fff; font-size: 13px; font-weight: 700; white-space: nowrap; pointer-events: none; transition: opacity 0.3s ease; }
+.room-hint.is-done { opacity: 0; }
+.room-light { position: absolute; left: 14px; bottom: 14px; display: flex; padding: 4px; border-radius: 999px; background: rgba(9, 26, 17, 0.78); }
+.room-light button { min-height: 40px; padding: 0 14px; border: 0; border-radius: 999px; background: none; color: #fff; font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; }
+.room-light button[aria-pressed=true] { background: #c6f35c; color: #091a11; }
+.room-light button:focus-visible { outline: 3px solid #fff; outline-offset: 1px; }
+@media (min-width: 981px) { .color-studio .room-stage { align-self: stretch; aspect-ratio: auto; min-height: 520px; } }
+@media (max-width: 980px) { .color-studio .room-stage { aspect-ratio: 5 / 4; } }
+@media (max-width: 680px) { .color-studio .room-stage { aspect-ratio: 1 / 1.05; } }
+
+/* Hero ring of paint cans */
+.hero-stage { perspective: 1300px; }
+.hero-card { transform: rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)); transition: transform 0.25s ease-out; }
+.hero-can-wrap { perspective: 950px; cursor: grab; }
+.hero-can-wrap:active { cursor: grabbing; }
+.hero-can-wrap .hero-can-img { grid-area: 1 / 1; max-height: 262px; max-width: 74%; animation: none; transition: none; will-change: transform; }
+.hero-can-img + .hero-can-img { user-select: none; }
+.hero-podium { position: absolute; left: 50%; bottom: -14px; width: 88%; height: 78px; transform: translateX(-50%); border-radius: 50%; background: radial-gradient(ellipse, rgba(198, 243, 92, 0.3), rgba(198, 243, 92, 0.05) 62%, transparent 72%); box-shadow: inset 0 0 0 1px rgba(198, 243, 92, 0.32), 0 10px 0 -2px rgba(198, 243, 92, 0.07); }
+@media (max-width: 680px) { .hero-can-wrap .hero-can-img { max-height: 188px; } .hero-podium { height: 56px; } }
+/* Phones: keep the room in view while the visitor taps through the colours below it. */
+@media (max-width: 680px) {
+  .room-hint { left: 14px; bottom: 60px; transform: none; padding: 6px 12px; font-size: 12px; }
+  .room-light { left: 10px; bottom: 10px; padding: 3px; }
+  .room-light button { min-height: 38px; padding: 0 11px; font-size: 12px; }
+}
+@media (max-width: 980px) and (min-height: 640px) {
+  .color-studio .room-stage { position: sticky; top: 72px; z-index: 3; }
+}

@@ -88,3 +88,16 @@ body { color: #20332a; font-family: "Nunito Sans", system-ui, sans-serif; }
   .preview-link { display: inline-flex; align-items: center; min-height: 44px; margin-left: auto; text-decoration: underline; text-underline-offset: 3px; font-size: 13px; }
   .studio-footer > div { flex-direction: column; align-items: flex-start; }
 }
+
+.sample { position: relative; }
+.sample-room { aspect-ratio: 1.38; border-radius: 0; }
+.sample-view { position: absolute; top: 14px; right: 14px; z-index: 2; display: flex; padding: 4px; border-radius: 999px; background: rgba(9, 26, 17, 0.78); }
+.sample-view button { min-height: 40px; padding: 0 14px; border-radius: 999px; color: #fff; font-size: 13px; font-weight: 700; }
+.sample-view button[aria-pressed=true] { background: #c6f35c; color: #091a11; }
+@media (max-width: 760px) {
+  .sample-view { top: 10px; right: 10px; padding: 3px; }
+  .sample-view button { min-height: 38px; padding: 0 11px; font-size: 12px; }
+}
+@media (max-width: 760px) and (min-height: 640px) {
+  .studio-layout > div:first-child { position: sticky; top: 8px; z-index: 3; }
+}

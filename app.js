@@ -32,8 +32,11 @@ const roomCanName = document.getElementById('roomCanName');
 const swatchHeading = document.getElementById('swatchHeading');
 const swatchCopy = document.getElementById('swatchCopy');
 
+let room3d;
+
 function setSwatch(id) {
   const item = SWATCHES.find(s => s.id === id) || SWATCHES[0];
+  room3d?.paint(item.wallMain);
   wallMain.setAttribute('fill', item.wallMain);
   wallSide.setAttribute('fill', item.wallSide);
   roomChip.style.background = item.swatch;
@@ -70,6 +73,18 @@ SWATCHES.forEach((s, idx) => {
   swatchList.appendChild(btn);
 });
 setSwatch(SWATCHES[0].id);
+
+// The 3D room replaces the SVG scene only once the visitor gets near it; the SVG stays as the fallback.
+const roomStage = document.getElementById('roomStage');
+const roomNear = new IntersectionObserver(async ([entry]) => {
+  if (!entry.isIntersecting) return;
+  roomNear.disconnect();
+  try {
+    const { mountRoom } = await import('./room3d.js');
+    room3d = mountRoom(roomStage, wallMain.getAttribute('fill'));
+  } catch (error) { console.warn('Phòng 3D không khả dụng', error); }
+}, { rootMargin: '300px' });
+roomNear.observe(roomStage);
 
 // Product Catalog & Filtering
 const productGrid = document.getElementById('productGrid');
@@ -206,19 +221,39 @@ const HERO_PICKS = [
 ].map(([id, vi]) => ({ ...PRODUCTS.find(p => productId(p) === id), vi })).filter(p => p.title);
 const heroImg = document.getElementById('heroCanImg');
 const heroDots = document.getElementById('heroDots');
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let heroIndex = 0;
 let heroTimer;
+// Ring position in slides. heroSpin chases heroTarget; both grow past the ends so the ring always turns the short way.
+let heroSpin = 0, heroTarget = 0, heroFrame = 0, heroCans = [];
+
+function layoutHeroRing() {
+  const n = heroCans.length;
+  const radius = Math.min(heroImg.parentElement.clientWidth * 0.4, 165);
+  heroCans.forEach((can, j) => {
+    const angle = (j - heroSpin) / n * Math.PI * 2;
+    const depth = (1 - Math.cos(angle)) / 2; // 0 in front, 1 at the back
+    can.style.transform = `translate3d(${Math.sin(angle) * radius}px, ${18 - depth * 34}px, ${-depth * 420}px) rotateY(${Math.sin(angle) * 28}deg)`;
+    can.style.zIndex = Math.round((1 - depth) * 100);
+    can.style.filter = `brightness(${1 - Math.min(depth * 1.5, 0.72)})`;
+  });
+}
+function spinHero() {
+  heroFrame = 0;
+  const gap = heroTarget - heroSpin;
+  heroSpin = calmMotion.matches || Math.abs(gap) < 0.002 ? heroTarget : heroSpin + gap * 0.11;
+  layoutHeroRing();
+  if (heroSpin !== heroTarget) heroFrame = requestAnimationFrame(spinHero);
+}
 
 function showHeroPick(i) {
-  heroIndex = (i + HERO_PICKS.length) % HERO_PICKS.length;
+  const n = HERO_PICKS.length;
+  heroIndex = (i % n + n) % n;
+  const turn = ((heroIndex - heroTarget) % n + n) % n;
+  heroTarget += turn > n / 2 ? turn - n : turn;
+  if (!heroFrame) heroFrame = requestAnimationFrame(spinHero);
   const p = HERO_PICKS[heroIndex];
-  heroImg.classList.add('is-swapping');
-  setTimeout(() => {
-    const cur = HERO_PICKS[heroIndex]; // the latest pick wins after rapid taps
-    heroImg.src = cur.img;
-    heroImg.alt = cur.vi + ' — ' + cur.title;
-    heroImg.classList.remove('is-swapping');
-  }, 220);
+  heroCans.forEach((can, j) => { can.alt = j === heroIndex ? p.vi + ' — ' + p.title : ''; });
   document.getElementById('heroFamily').textContent = 'Dòng ' + familyLabel(p.family);
   const title = document.getElementById('heroTitle');
   title.textContent = p.vi;
@@ -229,14 +264,23 @@ function showHeroPick(i) {
 
 function startHeroRotation() {
   clearInterval(heroTimer);
-  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
+  if (!calmMotion.matches) {
     heroTimer = setInterval(() => showHeroPick(heroIndex + 1), 4000);
   }
 }
 
 if (heroImg && HERO_PICKS.length) {
+  const ring = heroImg.parentElement;
   HERO_PICKS.forEach((p, j) => {
-    new Image().src = p.img;
+    const can = j ? new Image() : heroImg;
+    if (j) {
+      can.src = p.img;
+      can.alt = '';
+      can.className = 'hero-can-img';
+      can.draggable = false;
+      ring.append(can);
+    }
+    heroCans.push(can);
     const dot = document.createElement('button');
     dot.type = 'button';
     dot.className = 'hero-dot';
@@ -245,22 +289,47 @@ if (heroImg && HERO_PICKS.length) {
     dot.addEventListener('click', () => { showHeroPick(j); startHeroRotation(); });
     heroDots.append(dot);
   });
+  new ResizeObserver(layoutHeroRing).observe(ring);
   const card = heroImg.closest('.hero-card');
   document.getElementById('heroPrev').addEventListener('click', () => { showHeroPick(heroIndex - 1); startHeroRotation(); });
   document.getElementById('heroNext').addEventListener('click', () => { showHeroPick(heroIndex + 1); startHeroRotation(); });
-  // Horizontal swipe on the product image; vertical scrolling stays native (touch-action: pan-y).
-  const swipeArea = heroImg.parentElement;
-  let swipeX = null;
-  swipeArea.addEventListener('pointerdown', e => { swipeX = e.clientX; });
-  swipeArea.addEventListener('pointerup', e => {
-    if (swipeX === null) return;
-    const dx = e.clientX - swipeX;
-    swipeX = null;
-    if (Math.abs(dx) > 40) { showHeroPick(heroIndex + (dx < 0 ? 1 : -1)); startHeroRotation(); }
+  // Drag turns the ring under the finger; vertical scrolling stays native (touch-action: pan-y).
+  let drag = null;
+  ring.addEventListener('pointerdown', e => {
+    drag = { x: e.clientX, from: heroTarget, can: heroCans.indexOf(e.target) };
+    ring.setPointerCapture(e.pointerId);
+    clearInterval(heroTimer);
   });
-  swipeArea.addEventListener('pointercancel', () => { swipeX = null; });
+  ring.addEventListener('pointermove', e => {
+    if (!drag) return;
+    heroTarget = drag.from - (e.clientX - drag.x) / 110;
+    if (!heroFrame) heroFrame = requestAnimationFrame(spinHero);
+  });
+  const release = e => {
+    if (!drag) return;
+    const { x, from, can } = drag;
+    drag = null;
+    const dx = e.clientX - x;
+    const moved = e.type === 'pointercancel' ? 0 : Math.abs(dx) > 40 ? Math.round(-dx / 110) || -Math.sign(dx) : 0;
+    heroTarget = Math.round(heroTarget);
+    showHeroPick(Math.abs(dx) < 6 && can >= 0 ? can : from + moved); // a tap on a side can brings it forward
+    startHeroRotation();
+  };
+  ring.addEventListener('pointerup', release);
+  ring.addEventListener('pointercancel', release);
+  // Mouse-only tilt of the whole card.
+  card.addEventListener('pointermove', e => {
+    if (e.pointerType !== 'mouse' || calmMotion.matches) return;
+    const box = card.parentElement.getBoundingClientRect();
+    card.style.setProperty('--ry', ((e.clientX - box.left) / box.width - 0.5) * 9 + 'deg');
+    card.style.setProperty('--rx', (0.5 - (e.clientY - box.top) / box.height) * 7 + 'deg');
+  });
   card.addEventListener('mouseenter', () => clearInterval(heroTimer));
-  card.addEventListener('mouseleave', startHeroRotation);
+  card.addEventListener('mouseleave', () => {
+    card.style.removeProperty('--rx');
+    card.style.removeProperty('--ry');
+    startHeroRotation();
+  });
   card.addEventListener('focusin', () => clearInterval(heroTimer));
   card.addEventListener('focusout', startHeroRotation);
   startHeroRotation();

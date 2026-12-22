@@ -37,6 +37,26 @@ function showCategory(category = product.cat) {
   productSelect.value = productId(product);
 }
 
+// Wall preview: the paint can in front of a flat wall, or the 3D room (interior paints only).
+let view = initial.get('xem') === 'phong' ? 'room' : 'can';
+let room3d; // promise of the mounted room
+function renderView(shade) {
+  const canRoom = product.cat === 'interior';
+  const inRoom = canRoom && view === 'room';
+  byId('sampleView').hidden = !canRoom;
+  byId('sampleRoom').hidden = !inRoom;
+  document.querySelector('.sample-wall').hidden = inRoom;
+  for (const button of byId('sampleView').children) button.setAttribute('aria-pressed', String((button.dataset.view === 'room') === inRoom));
+  if (!inRoom) return;
+  room3d ??= import('./room3d.js').then(m => m.mountRoom(byId('sampleRoom'), shade));
+  room3d.then(room => room.paint(color.swatch)).catch(error => {
+    console.warn('Phòng 3D không khả dụng', error);
+    byId('sampleRoom').hidden = true;
+    byId('sampleView').hidden = true;
+    document.querySelector('.sample-wall').hidden = false;
+  });
+}
+
 function renderSelection() {
   const paint = offersColor(product);
   const shade = paint ? color.swatch : '#C6C1B2';
@@ -44,10 +64,11 @@ function renderSelection() {
   const [r, g, b] = shade.match(/\w\w/g).map(h => parseInt(h, 16));
   const darkWall = 0.299 * r + 0.587 * g + 0.114 * b < 140;
   byId('sample').style.setProperty('--sample-ink', darkWall ? '#fff' : '#15291b');
+  renderView(shade);
   byId('sampleLabel').textContent = paint ? 'Mẫu màu tham khảo' : product.family;
   byId('sampleName').textContent = paint ? color.name : CAT_LABEL[product.cat];
   byId('sampleProduct').textContent = shortName(product);
-  byId('sampleCategory').textContent = CAT_LABEL[product.cat];
+  byId('sampleCategory').textContent = byId('sampleRoom').hidden ? CAT_LABEL[product.cat] : color.name;
   byId('can').src = product.img;
   byId('can').alt = product.title;
   byId('productSub').textContent = product.sub;
@@ -96,6 +117,9 @@ byId('colorSearch').addEventListener('input', event => {
   byId('colorEmpty').hidden = shown > 0;
 });
 byId('colorCount').textContent = allColors.length + ' màu';
+for (const button of byId('sampleView').children) {
+  button.addEventListener('click', () => { view = button.dataset.view; renderSelection(); });
+}
 byId('viewSample').addEventListener('click', () => {
   byId('sample').focus({ preventScroll: true });
   byId('sample').scrollIntoView({ block: 'center' });
