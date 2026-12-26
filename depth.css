@@ -39,6 +39,8 @@
 }
 .hero-pick { margin-top: 30px; }
 
+/* Keep the next arrow and call button clear of the contact dock */
+@media (max-width: 1340px) { .hero-nav, .dealer-mini { padding-right: 46px; } }
 @media (max-width: 980px) {
   /* The ring moves up under the headline: the first screen of a phone must already be 3D. */
   .hero-grid { gap: 0; grid-template-columns: minmax(0, 1fr); }
@@ -61,7 +63,6 @@
   .hero h1 { text-shadow: 0 1px 0 #b4c1b9, 0 2px 0 #8b9c92, 0 8px 14px rgba(0, 0, 0, 0.5); }
   .hero h1 .accent { text-shadow: 0 1px 0 #94bb36, 0 2px 0 #71902a, 0 8px 14px rgba(0, 0, 0, 0.5); }
   .hero-dot { width: 18px; }
-  .hero-nav { padding-right: 46px; } /* clear of the contact dock on the first screen */
   .hero-podium { bottom: 0; width: 86%; height: 72px; box-shadow: 0 3px 0 #88b031, 0 6px 0 #7ea42d, 0 9px 0 #6f9227, 0 12px 0 #5f7f20, 0 26px 26px rgba(0, 0, 0, 0.5); }
   .hero-pick { margin-top: 22px; min-height: 80px; }
   .hero-card .dealer-mini { display: none; } /* the call button is already in the dock */
