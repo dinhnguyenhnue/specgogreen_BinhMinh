@@ -198,3 +198,10 @@
 .mix-near { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; color: var(--ink-muted); }
 .mix-near i { width: 32px; height: 32px; flex: none; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(16, 41, 26, 0.2); }
 @media (max-width: 680px) { .mix-square { height: 170px; } .mix-presets { grid-template-columns: repeat(5, 44px); justify-content: space-between; gap: 10px; } }
+.tet-flip { margin-top: 96px; }
+@media (min-width: 981px) {
+  .tet-flip { grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr); }
+  .tet-flip .tet-video { order: 2; transform: perspective(1300px) rotateY(-9deg); box-shadow: -3px 3px 0 #e0ac2a, -6px 6px 0 #cb9820, -9px 9px 0 #b68517, -12px 12px 0 #a1730f, -46px 50px 70px rgba(20, 2, 0, 0.6); }
+  .tet-flip .tet-video:hover, .tet-flip .tet-video:focus-within { transform: perspective(1300px) rotateY(0deg); }
+}
+@media (max-width: 980px) { .tet-flip { margin-top: 72px; } }

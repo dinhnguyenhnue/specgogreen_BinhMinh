@@ -1,13 +1,15 @@
 const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
-// Tet video: one tap plays it with sound; native controls take over from there.
-document.querySelector('.tet-play')?.addEventListener('click', e => {
-  e.currentTarget.hidden = true;
-  const video = document.querySelector('.tet-video video');
-  video.focus();
-  video.play();
-});
-document.querySelector('.tet-video video')?.addEventListener('play', () => { document.querySelector('.tet-play').hidden = true; });
+// Tet films: one tap plays with sound, native controls take over, and only one film plays at a time.
+const tetVideos = [...document.querySelectorAll('.tet-video video')];
+for (const video of tetVideos) {
+  const button = video.parentElement.querySelector('.tet-play');
+  button.addEventListener('click', () => { video.focus(); video.play(); });
+  video.addEventListener('play', () => {
+    button.hidden = true;
+    for (const other of tetVideos) if (other !== video) other.pause();
+  });
+}
 
 // Header scroll backdrop
 const header = document.getElementById('siteHeader');
