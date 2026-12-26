@@ -1,0 +1,146 @@
+/* Depth layer for the homepage: solid slabs, objects that stand out of their frames, scroll-driven perspective.
+   Everything must read as 3D while standing still; motion is only added under prefers-reduced-motion: no-preference. */
+@property --in { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --swing { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --rx { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+@property --ry { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+
+/* Buttons are keys that press down */
+.btn-lime { box-shadow: 0 5px 0 #86ab2c, 0 14px 22px rgba(9, 26, 17, 0.22); }
+.btn-forest { box-shadow: 0 5px 0 #04100a, 0 14px 22px rgba(9, 26, 17, 0.25); }
+.btn-lime:active, .btn-forest:active { transform: translateY(4px); box-shadow: 0 1px 0 #5f7c1c, 0 4px 8px rgba(9, 26, 17, 0.25); }
+
+/* Sections are sheets stacked over each other */
+.section { position: relative; border-radius: 40px 40px 0 0; margin-top: -40px; padding-bottom: 128px; box-shadow: 0 -18px 40px rgba(9, 26, 17, 0.13); }
+.section-dark { padding-bottom: 88px; }
+
+/* ---------- Hero ---------- */
+.hero { padding-bottom: 116px; }
+.hero h1 { text-shadow: 0 1px 0 #cfd8d2, 0 2px 0 #b4c1b9, 0 3px 0 #97a79d, 0 4px 0 #788a7f, 0 14px 22px rgba(0, 0, 0, 0.5); }
+.hero h1 .accent { text-shadow: 0 1px 0 #a9d244, 0 2px 0 #94bb36, 0 3px 0 #7d9f2a, 0 4px 0 #67851f, 0 14px 22px rgba(0, 0, 0, 0.5); }
+.hero-card { max-width: 520px; padding: 0 28px 24px; background: none; border: 0; box-shadow: none; backdrop-filter: none; }
+/* The glass panel covers only the lower part, so the cans stand in front of it instead of inside it. */
+.hero-card::before {
+  content: ""; position: absolute; inset: 190px 0 0; border-radius: 30px;
+  background: linear-gradient(155deg, rgba(255, 255, 255, 0.17), rgba(255, 255, 255, 0.05));
+  border: 1px solid rgba(255, 255, 255, 0.24); backdrop-filter: blur(14px);
+  box-shadow: 0 9px 0 -1px rgba(190, 214, 198, 0.2), 0 40px 70px rgba(0, 0, 0, 0.5);
+}
+.hero-card > * { position: relative; }
+.hero-can-wrap { height: 410px; perspective: 1000px; margin: 0 -28px; }
+.hero-can-wrap .hero-can-img { max-height: 325px; max-width: 64%; }
+.hero-can-glow { width: 420px; height: 420px; }
+.hero-podium {
+  border-radius: 50%; background: radial-gradient(ellipse at 50% 35%, #e6ffa3, #c6f35c 45%, #9fcd3d);
+}
+.hero-podium {
+  bottom: 0; width: 84%; height: 104px;
+  box-shadow: 0 3px 0 #88b031, 0 6px 0 #7ea42d, 0 9px 0 #749829, 0 12px 0 #6a8c25, 0 15px 0 #608021, 0 18px 0 #56741d, 0 34px 34px rgba(0, 0, 0, 0.5);
+}
+.hero-pick { margin-top: 30px; }
+
+@media (max-width: 980px) {
+  /* The ring moves up under the headline: the first screen of a phone must already be 3D. */
+  .hero-grid { gap: 0; grid-template-columns: minmax(0, 1fr); }
+  .hero-grid > div:first-child { display: contents; }
+  .hero-grid .eco-pill { order: 1; justify-self: start; margin-bottom: 14px; }
+  .hero-grid h1 { order: 2; margin-bottom: 8px; }
+  .hero-grid .hero-stage { order: 3; margin-bottom: 26px; }
+  .hero-grid .hero-ctas { order: 4; margin-bottom: 20px; }
+  .hero-grid .hero-sub { order: 5; max-width: none; }
+  .hero-grid .hero-stats { order: 6; }
+}
+@media (max-width: 680px) {
+  .section { border-radius: 28px 28px 0 0; margin-top: -28px; padding-bottom: 88px; }
+  .hero { padding-bottom: 76px; }
+  .hero-card { padding: 0 18px 16px; }
+  .hero-card::before { inset: 130px 0 0; border-radius: 24px; }
+  .hero-can-wrap { height: 288px; margin: 0 -18px; }
+  .hero-can-wrap .hero-can-img { max-height: 226px; max-width: 62%; }
+  .hero-can-glow { width: 290px; height: 290px; }
+  .hero h1 { text-shadow: 0 1px 0 #b4c1b9, 0 2px 0 #8b9c92, 0 8px 14px rgba(0, 0, 0, 0.5); }
+  .hero h1 .accent { text-shadow: 0 1px 0 #94bb36, 0 2px 0 #71902a, 0 8px 14px rgba(0, 0, 0, 0.5); }
+  .hero-dot { width: 18px; }
+  .hero-nav { padding-right: 46px; } /* clear of the contact dock on the first screen */
+  .hero-podium { bottom: 0; width: 86%; height: 72px; box-shadow: 0 3px 0 #88b031, 0 6px 0 #7ea42d, 0 9px 0 #6f9227, 0 12px 0 #5f7f20, 0 26px 26px rgba(0, 0, 0, 0.5); }
+  .hero-pick { margin-top: 22px; min-height: 80px; }
+  .hero-card .dealer-mini { display: none; } /* the call button is already in the dock */
+}
+
+/* ---------- Slabs ---------- */
+.pillar-card, .product-card, .news-card a, .calc-card, .color-studio {
+  border-color: #dfe8df;
+  box-shadow: 0 2px 0 #d5e0d5, 0 4px 0 #cbd8cc, 0 6px 0 #c1cfc2, 0 8px 0 #b7c6b8, 0 10px 0 #adbdae, 0 30px 44px rgba(9, 26, 17, 0.16);
+}
+.section-dark .calc-card { box-shadow: 0 2px 0 #d5e0d5, 0 4px 0 #c1cfc2, 0 6px 0 #adbdae, 0 8px 0 #99aa9b, 0 10px 0 #869888, 0 34px 50px rgba(0, 0, 0, 0.5); }
+.pillar-card, .product-card, .news-card a {
+  transform: perspective(1000px) rotateX(calc(var(--rx) + var(--in))) rotateY(calc(var(--ry) + var(--swing)));
+  transition: --rx 0.25s ease-out, --ry 0.25s ease-out;
+}
+/* Outrank the flat hover styles in styles.css */
+.pillars .pillar-card:hover, .steps .pillar-card:hover, .product-grid .product-card:hover, .news-track .news-card a:hover {
+  transform: perspective(1000px) rotateX(calc(var(--rx) + var(--in))) rotateY(calc(var(--ry) + var(--swing)));
+  box-shadow: 0 2px 0 #d5e0d5, 0 4px 0 #cbd8cc, 0 6px 0 #c1cfc2, 0 8px 0 #b7c6b8, 0 10px 0 #adbdae, 0 42px 54px rgba(9, 26, 17, 0.26);
+}
+
+/* Icons and step numbers: blocks sitting on the card's top edge */
+.pillars, .steps { row-gap: 58px; margin-top: 64px; }
+.pillar-icon, .step-num {
+  width: 68px; height: 68px; margin: -56px 0 20px; display: grid; place-items: center; border-radius: 20px; color: var(--forest-deep); font-size: 26px;
+  background: linear-gradient(160deg, #e9ffab, #c6f35c 48%, #a5d440);
+  box-shadow: inset 0 2px 1px rgba(255, 255, 255, 0.85), 0 3px 0 #8fb635, 0 6px 0 #7fa52d, 0 9px 0 #6f9426, 0 12px 0 #5f8220, 0 24px 22px rgba(60, 88, 20, 0.34);
+}
+.pillar-icon svg { width: 31px; height: 31px; filter: drop-shadow(0 2px 1px rgba(255, 255, 255, 0.55)); }
+
+/* Products: every can stands on a plinth in a lit niche and rises above the card */
+.product-grid { row-gap: 74px; margin-top: 74px; }
+.product-card { overflow: visible; transform-style: preserve-3d; }
+.product-media {
+  height: 226px; padding: 0; border-radius: 19px 19px 0 0; transform-style: preserve-3d;
+  background: linear-gradient(180deg, #dbe8dc 0%, #f1f7ef 69%, #c3d3c2 69.5%, #e6efe3 100%);
+}
+.product-media::before {
+  content: ""; position: absolute; left: 50%; bottom: 25px; width: 200px; height: 42px; margin-left: -100px; border-radius: 50%;
+  background: radial-gradient(ellipse at 50% 30%, #fff, #e6eee4 75%);
+  box-shadow: 0 2px 0 #c6d3c5, 0 4px 0 #bccabb, 0 6px 0 #b2c1b1, 0 8px 0 #a8b8a7, 0 10px 0 #9eae9d, 0 20px 18px rgba(9, 26, 17, 0.32);
+}
+.product-media::after {
+  content: ""; position: absolute; left: 50%; bottom: 36px; width: 150px; height: 22px; margin-left: -75px; border-radius: 50%;
+  background: radial-gradient(ellipse, rgba(9, 26, 17, 0.5), transparent 70%);
+}
+.product-media img { position: absolute; z-index: 1; left: 0; right: 0; bottom: 32px; margin: auto; height: 242px; max-height: none; max-width: 78%; object-fit: contain; object-position: 50% 100%; filter: drop-shadow(0 14px 12px rgba(9, 26, 17, 0.26)); transform: translateZ(1px); transition: transform 0.3s ease-out; }
+.product-card:hover .product-media img { transform: translateZ(46px) translateY(-6px); }
+.product-cat-badge { z-index: 2; transform: translateZ(2px); }
+
+/* News */
+.news-track { padding: 12px 6px 56px; margin: 0 -6px; scroll-padding-inline: 6px; }
+.news-card a { overflow: visible; }
+.news-card img { border-radius: 19px 19px 0 0; }
+
+/* Colour choices become glossy paint balls */
+.swatch-dot { border-radius: 50%; box-shadow: inset -5px -7px 10px rgba(0, 0, 0, 0.3), inset 4px 5px 8px rgba(255, 255, 255, 0.5), 0 7px 9px rgba(9, 26, 17, 0.28); }
+
+/* Storefront photo: a thick board turned towards the estimator */
+@media (min-width: 981px) {
+  .store-frame {
+    transform: perspective(1300px) rotateY(11deg);
+    box-shadow: -3px 1px 0 #7f9c45, -6px 2px 0 #738e3d, -9px 3px 0 #678035, -12px 4px 0 #5b722d, -15px 5px 0 #4f6425, -40px 46px 70px rgba(0, 0, 0, 0.6);
+  }
+}
+.info-icon { background: linear-gradient(160deg, #e9ffab, #b9e64e); color: var(--forest-deep); box-shadow: 0 2px 0 #8fb635, 0 4px 0 #7fa52d, 0 6px 0 #6f9426, 0 12px 12px rgba(0, 0, 0, 0.35); }
+
+/* ---------- Scroll-driven perspective ---------- */
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: view()) {
+    .pillar-card, .product-card { animation: stand-up linear both; animation-timeline: view(); animation-range: entry 0% entry 85%; }
+    /* The track is its own scroller, so cards stand up with the section and swing with the swipe. */
+    .section-news { view-timeline: --news block; }
+    .news-card a { animation: stand-up linear both, swing linear both; animation-timeline: --news, view(inline); animation-range: entry 5% entry 75%, cover 0% cover 100%; }
+    .hero-video { animation: drift-far linear both; animation-timeline: scroll(root); animation-range: 0 820px; }
+    .hero-stage { animation: drift-near linear both; animation-timeline: scroll(root); animation-range: 0 820px; }
+  }
+}
+@keyframes stand-up { from { --in: -34deg; translate: 0 70px; } to { --in: 0deg; translate: 0 0; } }
+@keyframes swing { 0% { --swing: -38deg; } 24% { --swing: 0deg; } 76% { --swing: 0deg; } 100% { --swing: 38deg; } }
+@keyframes drift-far { to { translate: 0 190px; scale: 1.12; } }
+@keyframes drift-near { to { translate: 0 -70px; } }

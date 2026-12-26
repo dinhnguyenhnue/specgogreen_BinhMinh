@@ -1,3 +1,5 @@
+const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
+
 // Header scroll backdrop
 const header = document.getElementById('siteHeader');
 window.addEventListener('scroll', () => {
@@ -145,6 +147,22 @@ function renderProducts(cat) {
   `).join('');
 }
 
+// Mouse tilt, delegated because filtering rebuilds the product cards.
+for (const grid of document.querySelectorAll('.product-grid, .pillars, .steps')) {
+  let tilted;
+  const settle = () => { tilted?.style.removeProperty('--rx'); tilted?.style.removeProperty('--ry'); tilted = null; };
+  grid.addEventListener('pointermove', e => {
+    const card = e.pointerType === 'mouse' && !calmMotion.matches ? e.target.closest('.product-card, .pillar-card') : null;
+    if (card !== tilted) settle();
+    if (!card) return;
+    tilted = card;
+    const box = card.getBoundingClientRect();
+    card.style.setProperty('--ry', ((e.clientX - box.left) / box.width - 0.5) * 12 + 'deg');
+    card.style.setProperty('--rx', (0.5 - (e.clientY - box.top) / box.height) * 9 + 'deg');
+  });
+  grid.addEventListener('pointerleave', settle);
+}
+
 filterBar.addEventListener('click', e => {
   const btn = e.target.closest('.filter-tab');
   if (!btn) return;
@@ -221,7 +239,6 @@ const HERO_PICKS = [
 ].map(([id, vi]) => ({ ...PRODUCTS.find(p => productId(p) === id), vi })).filter(p => p.title);
 const heroImg = document.getElementById('heroCanImg');
 const heroDots = document.getElementById('heroDots');
-const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
 let heroIndex = 0;
 let heroTimer;
 // Ring position in slides. heroSpin chases heroTarget; both grow past the ends so the ring always turns the short way.
@@ -229,7 +246,7 @@ let heroSpin = 0, heroTarget = 0, heroFrame = 0, heroCans = [];
 
 function layoutHeroRing() {
   const n = heroCans.length;
-  const radius = Math.min(heroImg.parentElement.clientWidth * 0.4, 165);
+  const radius = Math.min(heroImg.parentElement.clientWidth * 0.36, 190);
   heroCans.forEach((can, j) => {
     const angle = (j - heroSpin) / n * Math.PI * 2;
     const depth = (1 - Math.cos(angle)) / 2; // 0 in front, 1 at the back

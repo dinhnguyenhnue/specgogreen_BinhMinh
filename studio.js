@@ -37,23 +37,25 @@ function showCategory(category = product.cat) {
   productSelect.value = productId(product);
 }
 
-// Wall preview: the paint can in front of a flat wall, or the 3D room (interior paints only).
-let view = initial.get('xem') === 'phong' ? 'room' : 'can';
+// Wall preview: interior paints open in the 3D room; ?xem=thung keeps the can in front of a flat wall.
+let view = initial.get('xem') === 'thung' ? 'can' : 'room';
+let roomReady = false;
 let room3d; // promise of the mounted room
 function renderView(shade) {
   const canRoom = product.cat === 'interior';
-  const inRoom = canRoom && view === 'room';
-  byId('sampleView').hidden = !canRoom;
+  const wantRoom = canRoom && view === 'room';
+  const inRoom = wantRoom && roomReady; // the flat wall stays up while three.js loads
+  byId('sampleView').hidden = !canRoom || roomReady === null;
   byId('sampleRoom').hidden = !inRoom;
   document.querySelector('.sample-wall').hidden = inRoom;
-  for (const button of byId('sampleView').children) button.setAttribute('aria-pressed', String((button.dataset.view === 'room') === inRoom));
-  if (!inRoom) return;
+  for (const button of byId('sampleView').children) button.setAttribute('aria-pressed', String((button.dataset.view === 'room') === wantRoom));
+  if (!wantRoom || roomReady === null) return;
   room3d ??= import('./room3d.js').then(m => m.mountRoom(byId('sampleRoom'), shade));
-  room3d.then(room => room.paint(color.swatch)).catch(error => {
-    console.warn('Phòng 3D không khả dụng', error);
-    byId('sampleRoom').hidden = true;
+  if (inRoom) { room3d.then(room => room.paint(color.swatch)); return; }
+  room3d.then(() => { if (!roomReady) { roomReady = true; renderSelection(); } }).catch(error => {
+    if (roomReady !== null) console.warn('Phòng 3D không khả dụng', error);
+    roomReady = null;
     byId('sampleView').hidden = true;
-    document.querySelector('.sample-wall').hidden = false;
   });
 }
 
@@ -87,7 +89,7 @@ function renderSelection() {
 
 function updateSelection() {
   renderSelection();
-  const link = selectionLink(product, color.id);
+  const link = selectionLink(product, color.id) + (view === 'can' ? '&xem=thung' : '');
   // Local file previews allow a fragment update even when query changes are restricted.
   const target = location.protocol === 'file:' ? '#' + link.split('?')[1] : link;
   history.replaceState(null, '', target);
@@ -118,7 +120,7 @@ byId('colorSearch').addEventListener('input', event => {
 });
 byId('colorCount').textContent = allColors.length + ' màu';
 for (const button of byId('sampleView').children) {
-  button.addEventListener('click', () => { view = button.dataset.view; renderSelection(); });
+  button.addEventListener('click', () => { view = button.dataset.view; updateSelection(); });
 }
 byId('viewSample').addEventListener('click', () => {
   byId('sample').focus({ preventScroll: true });
