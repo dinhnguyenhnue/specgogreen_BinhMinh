@@ -41,49 +41,135 @@ const roomCodeText = document.getElementById('roomCodeText');
 const roomCanImg = document.getElementById('roomCanImg');
 const roomCanName = document.getElementById('roomCanName');
 const swatchHeading = document.getElementById('swatchHeading');
-const swatchCopy = document.getElementById('swatchCopy');
+const byMix = id => document.getElementById(id);
 
 let room3d;
+// The mixer keeps hue separately: black, white and greys have none, and the handle must not jump back to red.
+const mixed = { h: 0, s: 0, v: 0 };
 
-function setSwatch(id) {
-  const item = SWATCHES.find(s => s.id === id) || SWATCHES[0];
-  room3d?.paint(item.wallMain);
-  wallMain.setAttribute('fill', item.wallMain);
-  wallSide.setAttribute('fill', item.wallSide);
-  roomChip.style.background = item.swatch;
-  roomCodeText.textContent = `Gợi ý phối màu · ${item.name}`;
-  roomCanImg.src = item.can;
-  roomCanImg.alt = item.canLabel;
-  roomCanName.textContent = item.canLabel;
-  swatchHeading.textContent = `${item.name} — ${item.sub}`;
-  swatchCopy.textContent = item.copy;
-  const product = PRODUCTS.find(p => p.img === item.can);
-  document.getElementById('swatchProductLink').href = selectionLink(product, item.id);
-  document.querySelectorAll('.swatch-btn').forEach(btn => {
-    const active = btn.dataset.id === item.id;
-    btn.classList.toggle('active', active);
-    btn.setAttribute('aria-selected', String(active));
-  });
+const toHex = rgb => '#' + rgb.map(n => Math.round(n).toString(16).padStart(2, '0')).join('').toUpperCase();
+const toRgb = hex => hex.match(/[0-9a-f]{2}/gi).map(x => parseInt(x, 16));
+function hsvToRgb(h, s, v) {
+  return [5, 3, 1].map(n => { const k = (n + h / 60) % 6; return 255 * v * (1 - s * Math.max(0, Math.min(k, 4 - k, 1))); });
+}
+function rgbToHsv([r, g, b]) {
+  const max = Math.max(r, g, b), d = max - Math.min(r, g, b);
+  const h = !d ? mixed.h : 60 * (max === r ? ((g - b) / d + 6) % 6 : max === g ? (b - r) / d + 2 : (r - g) / d + 4);
+  return { h, s: max ? d / max : mixed.s, v: max / 255 };
+}
+function toLab(hex) {
+  const [r, g, b] = toRgb(hex).map(n => (n /= 255) > 0.04045 ? ((n + 0.055) / 1.055) ** 2.4 : n / 12.92);
+  const f = n => n > 0.008856 ? Math.cbrt(n) : 7.787 * n + 16 / 116;
+  const x = f((0.4124 * r + 0.3576 * g + 0.1805 * b) / 0.9505), y = f(0.2126 * r + 0.7152 * g + 0.0722 * b), z = f((0.0193 * r + 0.1192 * g + 0.9505 * b) / 1.089);
+  return [116 * y - 16, 500 * (x - y), 200 * (y - z)];
+}
+function toneName({ h, s, v }) {
+  if (v < 0.13) return 'Đen';
+  if (s < 0.07) return v > 0.93 ? 'Trắng' : v > 0.7 ? 'Xám nhạt' : v > 0.4 ? 'Xám' : 'Xám đậm';
+  const warm = h >= 14 && h < 50;
+  if (warm && v < 0.62) return v < 0.35 ? 'Nâu đậm' : 'Nâu';
+  if (warm && s < 0.42) return 'Kem';
+  if ((h < 14 || h >= 330) && s < 0.55 && v > 0.6) return s < 0.25 ? 'Hồng phấn' : 'Hồng đất';
+  const name = [[14, 'Đỏ'], [38, 'Cam'], [66, 'Vàng'], [92, 'Xanh nõn chuối'], [150, 'Xanh lá'], [185, 'Xanh ngọc'], [205, 'Xanh da trời'], [250, 'Xanh dương'], [290, 'Tím'], [330, 'Hồng tím'], [361, 'Đỏ']].find(([to]) => h < to)[1];
+  return name + (v < 0.45 ? ' đậm' : s < 0.5 && v > 0.7 ? ' nhạt' : '');
 }
 
-SWATCHES.forEach((s, idx) => {
-  const btn = document.createElement('button');
-  btn.type = 'button';
-  btn.className = 'swatch-btn' + (idx === 0 ? ' active' : '');
-  btn.dataset.id = s.id;
-  btn.setAttribute('role', 'tab');
-  btn.setAttribute('aria-selected', String(idx === 0));
-  btn.innerHTML = `
-    <span class="swatch-dot" style="background:${s.swatch}"></span>
-    <span class="swatch-info">
-      <strong>${s.name}</strong>
-      <span>${s.sub}</span>
-    </span>
-  `;
-  btn.addEventListener('click', () => setSwatch(s.id));
-  swatchList.appendChild(btn);
+const cardLabs = SPEC_COLORS.map(c => [c, toLab(c.swatch)]);
+const mixRows = ['Đỏ (R)', 'Lục (G)', 'Lam (B)'].map((label, i) => {
+  const row = document.createElement('div');
+  row.innerHTML = `<span>${label}</span><input type="range" min="0" max="255" aria-label="${label}"><input type="number" min="0" max="255" inputmode="numeric" aria-label="${label}, nhập số">`;
+  byMix('mixRgb').append(row);
+  const [, range, number] = row.children;
+  for (const input of [range, number]) input.addEventListener('input', () => {
+    if (input.value === '') return;
+    const rgb = mixRows.map(r => Number(r.range.value));
+    rgb[i] = Math.min(255, Math.max(0, Number(input.value) || 0));
+    setMix(rgbToHsv(rgb), { typing: input });
+  });
+  return { range, number };
 });
-setSwatch(SWATCHES[0].id);
+
+// `roll` plays the paint-roller sweep (one-off picks); dragging tints the wall live instead.
+function setMix(hsv, { roll = false, typing, preset } = {}) {
+  Object.assign(mixed, hsv);
+  const rgb = hsvToRgb(mixed.h, mixed.s, mixed.v).map(Math.round), hex = preset?.swatch.toUpperCase() || toHex(rgb);
+  if (roll) room3d?.paint(hex); else room3d?.tint(hex);
+  wallMain.setAttribute('fill', hex);
+  wallSide.setAttribute('fill', toHex(rgb.map(n => n * 0.78)));
+  roomChip.style.background = byMix('mixChip').style.background = hex;
+  const name = preset?.name || toneName(mixed);
+  roomCodeText.textContent = `${name} · ${hex}`;
+  swatchHeading.textContent = name;
+
+  const square = byMix('mixSquare');
+  square.style.setProperty('--hue', `hsl(${mixed.h} 100% 50%)`);
+  square.firstElementChild.style.cssText = `left:${mixed.s * 100}%;top:${(1 - mixed.v) * 100}%;background:${hex}`;
+  square.setAttribute('aria-valuenow', Math.round(mixed.v * 100));
+  square.setAttribute('aria-valuetext', `Độ rực ${Math.round(mixed.s * 100)}%, độ sáng ${Math.round(mixed.v * 100)}%`);
+  byMix('mixHue').value = mixed.h;
+  mixRows.forEach(({ range, number }, i) => {
+    range.value = rgb[i];
+    if (number !== typing) number.value = rgb[i];
+    const at = n => toHex(rgb.map((x, j) => j === i ? n : x));
+    range.style.setProperty('--track', `linear-gradient(90deg, ${at(0)}, ${at(255)})`);
+  });
+  if (byMix('mixHex') !== typing) byMix('mixHex').value = hex;
+  [...byMix('mixTones').children].forEach((b, i) => {
+    const l = 14 + i * 9.6, sat = mixed.s < 0.04 ? 0 : 28 + mixed.s * 50;
+    b.style.background = `hsl(${mixed.h} ${sat}% ${l}%)`;
+  });
+  for (const b of swatchList.children) b.setAttribute('aria-pressed', String(b.dataset.hex === hex));
+
+  const lab = toLab(hex);
+  const [near, gap] = cardLabs.map(([c, l]) => [c, Math.hypot(...l.map((n, i) => n - lab[i]))]).reduce((a, b) => b[1] < a[1] ? b : a);
+  byMix('mixNear').innerHTML = gap < 9
+    ? `<i style="background:${near.swatch}"></i><span>Gần nhất trong bảng SPEC: <b>${near.name}</b></span>`
+    : `<span>Màu trên màn hình để tham khảo. Gửi mã <b>${hex}</b>, đại lý sẽ tìm mã sơn pha được gần nhất.</span>`;
+  byMix('swatchProductLink').href = selectionLink(PRODUCTS.find(p => p.img === SWATCHES[0].can), 'rgb-' + hex.slice(1).toLowerCase());
+}
+
+{
+  const square = byMix('mixSquare');
+  const pick = e => {
+    const box = square.getBoundingClientRect(), k = (n, a, len) => Math.min(1, Math.max(0, (n - a) / len));
+    setMix({ s: k(e.clientX, box.left, box.width), v: 1 - k(e.clientY, box.top, box.height) });
+  };
+  square.addEventListener('pointerdown', e => { square.setPointerCapture(e.pointerId); pick(e); });
+  square.addEventListener('pointermove', e => { if (square.hasPointerCapture(e.pointerId)) pick(e); });
+  square.addEventListener('keydown', e => {
+    const d = { ArrowLeft: [-0.03, 0], ArrowRight: [0.03, 0], ArrowUp: [0, 0.03], ArrowDown: [0, -0.03] }[e.key];
+    if (!d) return;
+    e.preventDefault();
+    setMix({ s: Math.min(1, Math.max(0, mixed.s + d[0])), v: Math.min(1, Math.max(0, mixed.v + d[1])) });
+  });
+  byMix('mixHue').addEventListener('input', e => setMix({ h: Number(e.target.value) }));
+  byMix('mixHex').addEventListener('input', e => {
+    const m = e.target.value.trim().match(/^#?([0-9a-f]{6})$/i);
+    if (m) setMix(rgbToHsv(toRgb(m[1])), { roll: true, typing: e.target });
+  });
+  byMix('mixHex').addEventListener('blur', () => setMix({}));
+  for (let i = 0; i < 9; i++) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.setAttribute('aria-label', `Sắc độ ${i + 1} trên 9, từ đậm đến nhạt`);
+    b.addEventListener('click', () => setMix(rgbToHsv(getComputedStyle(b).backgroundColor.match(/[\d.]+/g).slice(0, 3).map(Number)), { roll: true }));
+    byMix('mixTones').append(b);
+  }
+  for (const s of SUGGESTED_COLORS) {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'swatch-dot';
+    b.style.background = s.swatch;
+    b.dataset.hex = s.swatch.toUpperCase();
+    b.title = s.name;
+    b.setAttribute('aria-label', s.name);
+    b.addEventListener('click', () => setMix(rgbToHsv(toRgb(s.swatch)), { roll: true, preset: s }));
+    swatchList.append(b);
+  }
+  roomCanImg.src = SWATCHES[0].can;
+  roomCanName.textContent = SWATCHES[0].canLabel;
+  setMix(rgbToHsv(toRgb(SUGGESTED_COLORS[0].swatch)), { preset: SUGGESTED_COLORS[0] });
+}
 
 // The 3D room replaces the SVG scene only once the visitor gets near it; the SVG stays as the fallback.
 const roomStage = document.getElementById('roomStage');

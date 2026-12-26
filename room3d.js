@@ -340,6 +340,14 @@ export function mountRoom(host, hex) {
   wake();
 
   return {
+    // Live colour while a slider is dragged: no roller sweep.
+    tint(next) {
+      paint.uNew.value.set(next);
+      paint.uOld.value.copy(paint.uNew.value);
+      paint.uStep.value = STRIPS + 1;
+      rolling = false;
+      wake();
+    },
     paint(next) {
       const c = new THREE.Color(next);
       if (c.equals(paint.uNew.value)) return;

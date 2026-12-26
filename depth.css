@@ -170,3 +170,31 @@
 .section-tet :focus-visible { outline-color: #ffcf45; }
 @media (max-width: 980px) { .tet-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; } .tet-video { max-width: 400px; transform: none; box-shadow: 0 4px 0 #e0ac2a, 0 8px 0 #cb9820, 0 12px 0 #a1730f, 0 40px 50px rgba(20, 2, 0, 0.55); } }
 @media (max-width: 680px) { .section-tet h2 { text-shadow: 0 1px 0 #ffd9a8, 0 2px 0 #c98b48, 0 8px 14px rgba(20, 2, 0, 0.5); } }
+
+/* ---------- RGB mixer ---------- */
+.mixer-name { display: flex; align-items: center; gap: 14px; margin-bottom: 14px; }
+.mixer-name h3 { flex: 1; min-width: 0; font-size: 22px; font-weight: 800; line-height: 1.2; }
+.mixer-name i { width: 44px; height: 44px; flex: none; border-radius: 50%; box-shadow: inset -6px -8px 11px rgba(0, 0, 0, 0.28), inset 5px 6px 9px rgba(255, 255, 255, 0.5), 0 7px 10px rgba(9, 26, 17, 0.25); }
+.mixer { display: grid; gap: 12px; margin-bottom: 14px; }
+.mix-square { position: relative; height: 200px; border-radius: 16px; touch-action: none; cursor: crosshair; background: linear-gradient(0deg, #000, transparent), linear-gradient(90deg, #fff, transparent), var(--hue, #0f0); box-shadow: 0 6px 0 #cbd8cc, 0 16px 24px rgba(9, 26, 17, 0.14); }
+.mix-square i { position: absolute; width: 28px; height: 28px; margin: -14px 0 0 -14px; border-radius: 50%; border: 3px solid #fff; box-shadow: 0 0 0 1.5px rgba(0, 0, 0, 0.45), 0 5px 9px rgba(0, 0, 0, 0.35); pointer-events: none; }
+.mixer input[type=range] { appearance: none; -webkit-appearance: none; width: 100%; height: 30px; margin: 0; background: none; cursor: pointer; touch-action: pan-y; }
+.mixer input[type=range]::-webkit-slider-runnable-track { height: 16px; border-radius: 99px; background: var(--track); box-shadow: inset 0 0 0 1px rgba(16, 41, 26, 0.16); }
+.mixer input[type=range]::-moz-range-track { height: 16px; border-radius: 99px; background: var(--track); box-shadow: inset 0 0 0 1px rgba(16, 41, 26, 0.16); }
+.mixer input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 28px; height: 28px; margin-top: -6px; border-radius: 50%; background: #fff; border: 1px solid rgba(16, 41, 26, 0.25); box-shadow: 0 3px 0 #b7c6b8, 0 6px 9px rgba(9, 26, 17, 0.25); }
+.mixer input[type=range]::-moz-range-thumb { width: 26px; height: 26px; border-radius: 50%; background: #fff; border: 1px solid rgba(16, 41, 26, 0.25); box-shadow: 0 3px 0 #b7c6b8; }
+.mix-hue { --track: linear-gradient(90deg, #f00, #ff0 16.7%, #0f0 33.3%, #0ff 50%, #00f 66.7%, #f0f 83.3%, #f00); margin-top: 6px !important; }
+.mix-tones { display: grid; grid-template-columns: repeat(9, minmax(0, 1fr)); border-radius: 12px; overflow: hidden; box-shadow: 0 4px 0 #cbd8cc; }
+.mix-tones button { height: 44px; }
+.mix-tones button:focus-visible { outline-offset: -4px; outline-color: #fff; }
+.mix-rgb { display: grid; gap: 4px; }
+.mix-rgb div { display: grid; grid-template-columns: 62px minmax(0, 1fr) 72px; gap: 12px; align-items: center; font-size: 14px; font-weight: 700; }
+.mix-rgb input[type=number], .mix-hex { min-height: 44px; width: 100%; padding: 6px 8px; border: 1.5px solid var(--line); border-radius: 10px; background: var(--paper); font: 700 16px "Nunito Sans", sans-serif; color: var(--ink); text-align: center; }
+.mixer-name .mix-hex { width: 112px; flex: none; }
+.mix-label { font-size: 14px; font-weight: 700; margin-bottom: -8px; }
+.mix-presets { display: grid; grid-template-columns: repeat(10, minmax(0, 1fr)); gap: 8px; }
+.mix-presets .swatch-dot { width: 100%; height: auto; max-width: 44px; aspect-ratio: 1; border: 0; cursor: pointer; }
+.mix-presets .swatch-dot[aria-pressed=true] { outline: 3px solid var(--emerald); outline-offset: 2px; }
+.mix-near { display: flex; align-items: center; gap: 10px; min-height: 44px; font-size: 14px; color: var(--ink-muted); }
+.mix-near i { width: 32px; height: 32px; flex: none; border-radius: 9px; box-shadow: inset 0 0 0 1px rgba(16, 41, 26, 0.2); }
+@media (max-width: 680px) { .mix-square { height: 170px; } .mix-presets { grid-template-columns: repeat(5, 44px); justify-content: space-between; gap: 10px; } }

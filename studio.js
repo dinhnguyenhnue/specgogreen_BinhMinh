@@ -1,18 +1,13 @@
-const colors = [
-  ...SWATCHES.map(({ id, name, swatch }) => ({ id, name, swatch })),
-  { id: 'chalk', name: 'Trắng phấn', swatch: '#EFEAE0' },
-  { id: 'clay', name: 'Đất nung', swatch: '#B8785C' },
-  { id: 'rose', name: 'Hồng đất', swatch: '#CE9B97' },
-  { id: 'ochre', name: 'Vàng mật ong', swatch: '#D6AA61' },
-  { id: 'slate', name: 'Ghi đá', swatch: '#787E80' }
-];
+const colors = SUGGESTED_COLORS;
 const allColors = [...colors, ...SPEC_COLORS];
 const byId = id => document.getElementById(id);
 const categorySelect = byId('category');
 const productSelect = byId('product');
 const initial = new URLSearchParams(location.hash.startsWith('#son=') ? location.hash.slice(1) : location.search);
 let product = PRODUCTS.find(p => productId(p) === initial.get('son')) || PRODUCTS.find(p => p.img === SWATCHES[0].can);
-let color = allColors.find(c => c.id === initial.get('mau')) || colors[0];
+// A shade mixed on the homepage arrives as ?mau=rgb-5d9bc4.
+const mixedHex = /^rgb-([0-9a-f]{6})$/.exec(initial.get('mau'))?.[1].toUpperCase();
+let color = allColors.find(c => c.id === initial.get('mau')) || (mixedHex && { id: 'rgb-' + mixedHex.toLowerCase(), name: 'Màu tự chọn #' + mixedHex, swatch: '#' + mixedHex }) || colors[0];
 
 function shortName(p) {
   if (p.family !== 'SPEC GO GREEN') return p.title;

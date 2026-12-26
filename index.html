@@ -230,7 +230,7 @@
             <h2>Thử phối cảnh theo gam màu yêu thích</h2>
           </div>
           <p class="section-desc">
-            Chọn một gam màu để lăn thử lên tường, kéo để xoay căn phòng và so màu dưới nắng ban ngày với đèn vàng buổi tối.
+            Kéo trên bảng màu RGB để chọn bất kỳ tông nào, tường đổi theo ngay. Kéo căn phòng để xoay và so màu dưới nắng ban ngày với đèn vàng buổi tối.
           </p>
         </div>
 
@@ -297,11 +297,19 @@
           </div>
 
           <div>
-            <h3 style="font-size:22px;font-weight:800;margin-bottom:6px;" id="swatchHeading">Xanh lá thiên nhiên — Cân bằng &amp; tươi mới</h3>
-            <p style="font-size:14px;color:var(--ink-muted);" id="swatchCopy">Phù hợp phòng khách hoặc không gian mở nhiều ánh sáng tự nhiên, mang lại cảm giác dịu mắt và gần gũi thiên nhiên.</p>
-
-            <div class="swatch-list" id="swatchList" role="tablist" aria-label="Bảng màu xu hướng">
-              <!-- Populated by app.js -->
+            <div class="mixer-name">
+              <i id="mixChip" aria-hidden="true"></i>
+              <h3 id="swatchHeading" aria-live="polite">Xanh lá thiên nhiên</h3>
+              <input class="mix-hex" id="mixHex" type="text" maxlength="7" spellcheck="false" autocomplete="off" aria-label="Mã màu, ví dụ #5D9BC4">
+            </div>
+            <div class="mixer" id="mixer">
+              <div class="mix-square" id="mixSquare" tabindex="0" role="slider" aria-label="Độ rực và độ sáng" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50"><i></i></div>
+              <input class="mix-hue" id="mixHue" type="range" min="0" max="359" aria-label="Tông màu, từ đỏ qua vàng, xanh lá, xanh dương, tím rồi về đỏ">
+              <div class="mix-tones" id="mixTones" role="group" aria-label="Các sắc độ từ đậm đến nhạt"></div>
+              <div class="mix-rgb" id="mixRgb"></div>
+              <p class="mix-label" id="mixPresetLabel">Gam gợi ý</p>
+              <div class="mix-presets" id="swatchList" role="group" aria-labelledby="mixPresetLabel"></div>
+              <p class="mix-near" id="mixNear"></p>
             </div>
 
             <a id="swatchProductLink" href="san-pham.html" class="btn btn-forest" style="width:100%;">

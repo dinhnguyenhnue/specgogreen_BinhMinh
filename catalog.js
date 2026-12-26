@@ -118,6 +118,15 @@ const SWATCHES = [
     copy: 'Sắc xanh dịu tạo cảm giác mát mẻ cho mặt tiền đón nắng, màng sơn co giãn che vết nứt nhỏ và chống thấm hiệu quả.'
   }
 ];
+// Ten suggested shades, shown on both pages.
+const SUGGESTED_COLORS = [
+  ...SWATCHES.map(({ id, name, swatch }) => ({ id, name, swatch })),
+  { id: 'chalk', name: 'Trắng phấn', swatch: '#EFEAE0' },
+  { id: 'clay', name: 'Đất nung', swatch: '#B8785C' },
+  { id: 'rose', name: 'Hồng đất', swatch: '#CE9B97' },
+  { id: 'ochre', name: 'Vàng mật ong', swatch: '#D6AA61' },
+  { id: 'slate', name: 'Ghi đá', swatch: '#787E80' }
+];
 
 const CAT_LABEL = {
   "exterior": "Sơn ngoại thất",
