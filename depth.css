@@ -37,10 +37,11 @@
   bottom: 0; width: 84%; height: 104px;
   box-shadow: 0 3px 0 #88b031, 0 6px 0 #7ea42d, 0 9px 0 #749829, 0 12px 0 #6a8c25, 0 15px 0 #608021, 0 18px 0 #56741d, 0 34px 34px rgba(0, 0, 0, 0.5);
 }
-.hero-pick { margin-top: 30px; }
+/* Tall enough for the longest product name, so the page below never jumps as the ring turns */
+.hero-pick { margin-top: 30px; min-height: 96px; }
 
 /* Keep the next arrow and call button clear of the contact dock */
-@media (max-width: 1340px) { .hero-nav, .dealer-mini { padding-right: 46px; } }
+@media (max-width: 1340px) { .hero-pick, .hero-nav, .dealer-mini { padding-right: 46px; } }
 @media (max-width: 980px) {
   /* The ring moves up under the headline: the first screen of a phone must already be 3D. */
   .hero-grid { gap: 0; grid-template-columns: minmax(0, 1fr); }
@@ -64,9 +65,11 @@
   .hero h1 .accent { text-shadow: 0 1px 0 #94bb36, 0 2px 0 #71902a, 0 8px 14px rgba(0, 0, 0, 0.5); }
   .hero-dot { width: 18px; }
   .hero-podium { bottom: 0; width: 86%; height: 72px; box-shadow: 0 3px 0 #88b031, 0 6px 0 #7ea42d, 0 9px 0 #6f9227, 0 12px 0 #5f7f20, 0 26px 26px rgba(0, 0, 0, 0.5); }
-  .hero-pick { margin-top: 22px; min-height: 80px; }
+  .hero-pick { margin-top: 22px; min-height: 114px; }
   .hero-card .dealer-mini { display: none; } /* the call button is already in the dock */
 }
+
+@media (max-width: 359px) { .hero-pick { min-height: 138px; } }
 
 /* ---------- Slabs ---------- */
 .pillar-card, .product-card, .news-card a, .calc-card, .color-studio {

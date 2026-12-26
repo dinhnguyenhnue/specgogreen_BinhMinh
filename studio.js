@@ -122,6 +122,8 @@ byId('colorCount').textContent = allColors.length + ' màu';
 for (const button of byId('sampleView').children) {
   button.addEventListener('click', () => { view = button.dataset.view; updateSelection(); });
 }
+// A phone can drop the 3D context when the app is in the background: go back to the flat wall. (The event does not bubble.)
+byId('sampleRoom').addEventListener('webglcontextlost', () => { roomReady = null; renderSelection(); }, true);
 byId('viewSample').addEventListener('click', () => {
   byId('sample').focus({ preventScroll: true });
   byId('sample').scrollIntoView({ block: 'center' });
