@@ -148,3 +148,25 @@
 @keyframes swing { 0% { --swing: -38deg; } 24% { --swing: 0deg; } 76% { --swing: 0deg; } 100% { --swing: 38deg; } }
 @keyframes drift-far { to { translate: 0 190px; scale: 1.12; } }
 @keyframes drift-near { to { translate: 0 -70px; } }
+
+/* ---------- Tet 2027 campaign ---------- */
+.section-tet { background: radial-gradient(circle at 22% 30%, #a3261b 0%, #6f130d 48%, #430a07 100%); color: #fff; }
+.tet-grid { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: 72px; align-items: center; }
+.tet-video { position: relative; max-width: 430px; justify-self: center; border-radius: 28px; box-shadow: 3px 3px 0 #e0ac2a, 6px 6px 0 #cb9820, 9px 9px 0 #b68517, 12px 12px 0 #a1730f, 46px 50px 70px rgba(20, 2, 0, 0.6); transform: perspective(1300px) rotateY(9deg); transition: transform 0.4s ease; }
+.tet-video:hover, .tet-video:focus-within { transform: perspective(1300px) rotateY(0deg); }
+.tet-video video { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; border-radius: 28px; background: #430a07; }
+.tet-play { position: absolute; left: 50%; top: 50%; width: 88px; height: 88px; margin: -44px 0 0 -44px; display: grid; place-items: center; border-radius: 50%; background: #ffcf45; color: #6f130d; box-shadow: 0 4px 0 #cb9820, 0 8px 0 #a1730f, 0 24px 34px rgba(20, 2, 0, 0.55); }
+.tet-play[hidden] { display: none; }
+.section-tet .kicker { background: rgba(255, 207, 69, 0.18); color: #ffd666; }
+.section-tet h2 { text-wrap: balance; margin-bottom: 18px; text-shadow: 0 1px 0 #ffd9a8, 0 2px 0 #e6b06f, 0 3px 0 #c98b48, 0 14px 22px rgba(20, 2, 0, 0.5); }
+.tet-lead { max-width: 560px; font-size: 17px; color: rgba(255, 255, 255, 0.9); }
+.tet-points { list-style: none; padding: 0; margin: 24px 0 32px; display: grid; gap: 14px; max-width: 560px; }
+.tet-points li { position: relative; padding: 14px 18px 14px 54px; border-radius: 16px; background: rgba(255, 255, 255, 0.1); font-weight: 700; box-shadow: 0 4px 0 rgba(40, 4, 2, 0.45); }
+.tet-points li::before { content: "✓"; position: absolute; left: 16px; top: 14px; width: 26px; height: 26px; display: grid; place-items: center; border-radius: 50%; background: #ffcf45; color: #6f130d; font-size: 14px; font-weight: 800; }
+.tet-points small { display: block; font-weight: 600; font-size: 12.5px; color: rgba(255, 255, 255, 0.72); }
+.tet-ctas { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn-gold { background: #ffcf45; color: #5a0f0a; box-shadow: 0 5px 0 #b68517, 0 14px 22px rgba(20, 2, 0, 0.35); }
+.btn-gold:active { transform: translateY(4px); box-shadow: 0 1px 0 #b68517; }
+.section-tet :focus-visible { outline-color: #ffcf45; }
+@media (max-width: 980px) { .tet-grid { grid-template-columns: minmax(0, 1fr); gap: 48px; } .tet-video { max-width: 400px; transform: none; box-shadow: 0 4px 0 #e0ac2a, 0 8px 0 #cb9820, 0 12px 0 #a1730f, 0 40px 50px rgba(20, 2, 0, 0.55); } }
+@media (max-width: 680px) { .section-tet h2 { text-shadow: 0 1px 0 #ffd9a8, 0 2px 0 #c98b48, 0 8px 14px rgba(20, 2, 0, 0.5); } }

@@ -1,5 +1,14 @@
 const calmMotion = matchMedia('(prefers-reduced-motion: reduce)');
 
+// Tet video: one tap plays it with sound; native controls take over from there.
+document.querySelector('.tet-play')?.addEventListener('click', e => {
+  e.currentTarget.hidden = true;
+  const video = document.querySelector('.tet-video video');
+  video.focus();
+  video.play();
+});
+document.querySelector('.tet-video video')?.addEventListener('play', () => { document.querySelector('.tet-play').hidden = true; });
+
 // Header scroll backdrop
 const header = document.getElementById('siteHeader');
 window.addEventListener('scroll', () => {
